@@ -15,30 +15,46 @@
         header { background: white; color: var(--primary); padding: 10px 20px; display: flex; align-items: center; border-bottom: 3px solid var(--primary); sticky: top; }
         .logo { height: 70px; margin-right: 20px; }
         
-       /* Navigation Buttons */
-	.nav-container { 
-    background: #FFFFFF; 
+      /* ग्लास (शीशे) जैसे बटनों का नया डिज़ाइन */
+.nav-btn { 
+    background: rgba(255, 255, 255, 0.25) !important; /* बेहद पारदर्शी सफ़ेद बैकग्राउंड */
+    color: #004a99;        /* टेक्स्ट का रंग (आप इसे white भी कर सकते हैं) */
+    border: 1px solid rgba(255, 255, 255, 0.4) !important; /* शीशे के किनारों जैसा चमकदार पतला बॉर्डर */
+    padding: 10px 15px; 
+    cursor: pointer; 
+    border-radius: 8px;   /* बटनों के कोनों को हल्का सा गोल करने के लिए */
+    font-weight: bold;
+    
+    /* शीशे के पीछे धुंधलापन (Frosted Glass) दिखाने के लिए सबसे महत्वपूर्ण लाइन */
+    backdrop-filter: blur(8px) !important; 
+    -webkit-backdrop-filter: blur(8px) !important; /* सफारी ब्राउज़र के लिए */
+    
+    /* बटन के पीछे हल्की परछाई */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); 
+    transition: all 0.3s ease; /* माउस ले जाने पर स्मूथ बदलाव के लिए */
+}
+
+/* जब कोई बटन पर माउस ले जाए (Hover) या टच करे */
+.nav-btn:hover { 
+    background: rgba(255, 255, 255, 0.45) !important; /* माउस ले जाने पर शीशा थोड़ा और साफ़/चमकदार दिखेगा */
+    color: #ff4500;        /* टेक्स्ट का रंग बदलकर संतरी (Accent Color) हो जाएगा */
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1); /* परछाई थोड़ी गहरी होगी */
+    transform: translateY(-2px); /* बटन हल्का सा ऊपर उठेगा जिससे असली 3D लुक आए */
+}
+
+
+
+.nav-container { 
+    background: transparent !important; /* इसे पारदर्शी किया ताकि पीछे के उड़ते बबल्स और पिंक कलर साफ़ दिखें */
     display: flex; 
     flex-wrap: wrap; 
     padding: 5px; 
-    gap: 5px; 
+    gap: 8px; /* ग्लास बटनों के बीच का गैप थोड़ा बढ़ाया */
     justify-content: center; 
 }
 
-.nav-btn { 
-    background: #FF69B4; /* Deep Pink background */
-    color: white;        /* White text color */
-    border: none; 
-    padding: 10px 15px; 
-    cursor: pointer; 
-    border-radius: 4px; 
-    font-weight: bold;
-    transition: background 0.3s; /* Smooth color transition */
-}
 
-.nav-btn:hover { 
-    background: #FF0000; /* Red color on hover */
-}
+
 
         /* Page Content */
         .page { display: none; padding: 20px; max-width: 1200px; margin: auto; animation: fadeIn 0.5s; }
@@ -46,11 +62,48 @@
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
         /* Home Page Layout */
+/* होम पेज का नया कस्टमाइज्ड 3-कॉलम लेआउट */
+/* होम पेज का नया कस्टमाइज्ड 3-कॉलम लेआउट (क्रम बदला हुआ) */
 .home-grid { 
     display: grid; 
-    grid-template-columns: 2fr 1fr; 
-    gap: 24px; 
-    padding: 10px 0;
+    /* बाईं तरफ लिंक (1fr - सबसे छोटा), बीच में स्लाइडर (3fr - सबसे बड़ा), दाईं तरफ सूचना (1.5fr - मध्यम) */
+    grid-template-columns: 1fr 3fr 1.5fr; 
+    gap: 20px; 
+    padding: 15px 0;
+}
+
+/* सामान्य कॉलम स्टाइल */
+.home-column {
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(5px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+/* 1. अब बाईं तरफ का कॉलम (इम्पोर्टेन्ट लिंक्स के लिए - हल्का गुलाबी/बैंगनी शीशा इफ़ेक्ट) */
+.col-left {
+    background: rgba(243, 229, 245, 0.75) !important; 
+    border-left: 5px solid #e040fb !important; /* बाईं तरफ पर्पल पट्टी */
+}
+
+/* 2. बीच का सबसे बड़ा कॉलम (स्लाइडर के लिए - हल्का सफेद/नीला शीशा इफ़ेक्ट) */
+.col-center {
+    background: rgba(240, 244, 248, 0.7) !important; 
+    border-top: 5px solid #004a99 !important; 
+}
+
+/* 3. अब दाईं तरफ का कॉलम (सूचना और विज्ञापनों के लिए - हल्का पीला शीशा इफ़ेक्ट) */
+.col-right {
+    background: rgba(255, 253, 231, 0.65) !important; 
+    border-right: 5px solid #ff1744 !important; /* दाईं तरफ लाल अलर्ट पट्टी */
+}
+
+/* मोबाइल और टैबलेट के लिए */
+@media screen and (max-width: 1024px) {
+    .home-grid {
+        grid-template-columns: 1fr; 
+    }
 }
 
 /* Splash Slider Styling */
@@ -245,6 +298,56 @@ img {
 
 		
 	 <link rel="stylesheet" href="https://cloudflare.com">
+
+
+
+/* पूरे पेज का बैकग्राउंड पारदर्शी पिंक (RGBA) */
+body {
+    background-color: rgba(255, 192, 203, 0.4) !important; /* 0.4 पारदर्शिता (Transparency) को दर्शाता है */
+    position: relative;
+    overflow-x: hidden; /* साइड स्क्रॉल बार को रोकने के लिए */
+}
+
+/* बबल्स के लिए कंटेनर */
+.bubble-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; /* यह बबल्स को आपके टेक्स्ट और बटन के पीछे रखेगा */
+    pointer-events: none; /* बबल्स पर क्लिक न हो, ताकि बटन काम करते रहें */
+}
+
+/* एक सिंगल बबल का स्टाइल */
+.individual-bubble {
+    position: absolute;
+    bottom: -50px;
+    background: rgba(255, 255, 255, 0.6); /* सफेद पारदर्शी बबल */
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.5);
+    animation: flyUpwards linear infinite;
+}
+
+/* बबल को नीचे से ऊपर उड़ाने के लिए एनीमेशन */
+@keyframes flyUpwards {
+    0% {
+        transform: translateY(0) scale(0.5);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-110vh) scale(1.2);
+        opacity: 0;
+    }
+}
+
 	</style>
    
 
@@ -253,8 +356,59 @@ img {
 <body>
 
 <header>
-    <img src="logo.png" alt="Logo" class="logo">
-    <h1>ICDS DHANARUA (PATNA) </h1>
+    <!-- नया फुल-साइज ब्लिंकिंग और मार्की हेडर -->
+<header style="
+    width: 100vw !important; 
+    margin-left: calc(-50vw + 50%) !important; 
+    margin-right: calc(-50vw + 50%) !important; 
+    box-sizing: border-box !important;
+    background: rgba(255, 255, 255, 0.25) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    border-bottom: 4px solid #ff4500 !important;
+    padding: 12px 20px !important;
+    overflow: hidden !important;
+    display: flex !important;
+    align-items: center !important;
+    position: relative !important;
+">
+    <!-- लोगो फ़ाइल -->
+    <img src="logo.png" alt="Logo" class="logo" style="height: 65px; margin-right: 20px; z-index: 10; filter: drop-shadow(0 2px 5px rgba(0,0,0,0.1));">
+    
+    <!-- मार्की घूमता हुआ टेक्स्ट -->
+    <marquee behavior="scroll" direction="left" scrollamount="5" style="width: 100% !important; vertical-align: middle;">
+        <h1 class="blinking-rainbow-text" style="
+            font-size: 34px !important; 
+            font-weight: 900 !important; 
+            margin: 0 !important; 
+            white-space: nowrap !important;
+            font-family: 'Arial Black', Gadget, sans-serif !important;
+            letter-spacing: 2px !important;
+        ">
+            ICDS DHANARUA (PATNA)							ICDS DHANARUA (PATNA)							ICDS DHANARUA (PATNA)
+        </h1>
+    </marquee>
+</header>
+
+<style>
+/* 1. टेक्स्ट का रंग बदलने और ब्लिंक (चमकने) का जादुई एनीमेशन */
+@keyframes rainbowBlink {
+    0% { color: #ff0000; opacity: 1; text-shadow: 0 0 15px rgba(255,0,0,0.7); }
+    15% { color: #ff7f00; opacity: 0.3; } /* ब्लिंक इफेक्ट के लिए ओपेसिटी कम की */
+    30% { color: #ffeb3b; opacity: 1; text-shadow: 0 0 15px rgba(255,235,59,0.7); }
+    45% { color: #00ff00; opacity: 0.3; }
+    60% { color: #00e5ff; opacity: 1; text-shadow: 0 0 15px rgba(0,229,255,0.7); }
+    75% { color: #2979ff; opacity: 0.3; }
+    90% { color: #d500f9; opacity: 1; text-shadow: 0 0 15px rgba(213,0,249,0.7); }
+    100% { color: #ff0000; opacity: 1; text-shadow: 0 0 15px rgba(255,0,0,0.7); }
+}
+
+/* 2. क्लास को एनीमेशन से जोड़ना */
+.blinking-rainbow-text {
+    animation: rainbowBlink 2s linear infinite !important;
+}
+</style>
+
 </header>
 
 <div class="nav-container">
@@ -273,580 +427,128 @@ img {
 
 <!-- PAGE 1: HOME -->
 <div id="p1" class="page active">
-    <div class="home-grid">
-<!-- NEW LEFT SIDEBAR FOR LINKS -->
+   <!-- यहाँ से कॉपी करें -->
+<style>
+/* 1. होम पेज का नया कस्टमाइज्ड 3-कॉलम लेआउट */
+.home-grid { 
+    display: grid !important; 
+    /* बाईं तरफ लिंक (सबसे छोटा), बीच में स्लाइडर (सबसे बड़ा), दाईं तरफ सूचना (मध्यम) */
+    grid-template-columns: 220px 2fr 1.3fr !important; 
+    gap: 20px !important; 
+    padding: 15px 0 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+/* 2. सभी कॉलम के लिए सामान्य ग्लास डिज़ाइन */
+.home-column {
+    padding: 15px !important;
+    border-radius: 12px !important;
+    border: 1px solid rgba(255, 255, 255, 0.4) !important;
+    backdrop-filter: blur(5px) !important;
+    -webkit-backdrop-filter: blur(5px) !important;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05) !important;
+    box-sizing: border-box !important;
+}
+
+/* 3. बाईं तरफ का कॉलम (महत्वपूर्ण लिंक्स - हल्का बैंगनी) */
+.col-left {
+    background: rgba(243, 229, 245, 0.75) !important; 
+    border-left: 5px solid #e040fb !important; 
+}
+
+/* 4. बीच का कॉलम (स्लाइडर - हल्का नीला/सफेद) */
+.col-center {
+    background: rgba(240, 244, 248, 0.7) !important; 
+    border-top: 5px solid #004a99 !important; 
+}
+
+/* 5. दाईं तरफ का कॉलम (सूचना - हल्का पीला) */
+.col-right {
+    background: rgba(255, 253, 231, 0.65) !important; 
+    border-right: 5px solid #ff1744 !important; 
+}
+
+/* आपके पुराने कोड की चौड़ाई को रीसेट करना ताकि वो कॉलम में फिट हो सकें */
+.col-left .link-sidebar, 
+.col-right .notice-board, 
+.col-center .splash-slider {
+    width: 100% !important;
+    max-width: 100% !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    height: auto !important;
+}
+
+/* स्लाइडर की फोटो सही से फिट करने के लिए */
+.col-center .splash-slider {
+    height: 400px !important;
+    overflow: hidden !important;
+    position: relative !important;
+}
+
+/* मोबाइल और टैबलेट के लिए ऑटो-एडजस्टमेंट */
+@media screen and (max-width: 1024px) {
+    .home-grid {
+        grid-template-columns: 1fr !important; /* स्क्रीन छोटी होने पर एक के नीचे एक */
+    }
+}
+</style>
+
+<div class="home-grid">
+    
+    <!-- कॉलम 1: बाईं तरफ (महत्वपूर्ण लिंक्स) -->
+    <div class="home-column col-left">
         <aside class="link-sidebar">
-            <h3 style="color:var(--primary); font-size: 16px; margin-top:0;">महत्वपूर्ण लिंक</h3>
-			<a href="https://state.bihar.gov.in/socialwelfare/CitizenHome.html" class="side-link"target="_blank">समाज कल्याण विभाग </a>
-            <a href="https://state.bihar.gov.in/main/CitizenHome.html" class="side-link" target="_blank"> बिहार सरकार </a>
-            <a href="https://pmmvy.wcd.gov.in/Account/Login" class="side-link"target="_blank">PMMVY योजना </a>
-            <a href="https://icdsaangan.bihar.gov.in/MKUY/eAccount/WDCLogin.aspx" class="side-link"target="_blank">MKUY योजना </a>
-            <a href="https://admin.poshantracker.in/" class="side-link"target="_blank">Poshan Tracker</a>
-            
+            <h3 style="color: #4a148c; font-size: 16px; margin-top: 0; padding-bottom: 5px; border-bottom: 2px solid #e040fb;">महत्वपूर्ण लिंक</h3>
+            <a href="https://bihar.gov.in" class="side-link" target="_blank">समाज कल्याण विभाग </a>
+            <a href="https://bihar.gov.in" class="side-link" target="_blank"> बिहार सरकार </a>
+            <a href="https://wcd.gov.in" class="side-link" target="_blank">PMMVY योजना </a>
+            <a href="https://bihar.gov.in" class="side-link" target="_blank">MKUY योजना </a>
+            <a href="https://poshantracker.in" class="side-link" target="_blank">Poshan Tracker</a>
         </aside>
+    </div>
 
-
-		
+    <!-- कॉलम 2: बीच में (स्लाइडर) -->
+    <div class="home-column col-center">
         <div class="splash-slider" id="slider">
-            <img src="25.jpg" class="slide" style="display:block">
-            <img src="29.jpg" class="slide">
-            <img src="icds3.png" class="slide">
-            <img src="icds4.png" class="slide">
-            <img src="icds5.png" class="slide">
-            <img src="icds6.png" class="slide">
-            <img src="icds7.png" class="slide">
+            <img src="25.jpg" class="slide" style="display:block; width:100%; height:100%; object-fit:cover;">
+            <img src="29.jpg" class="slide" style="width:100%; height:100%; object-fit:cover;">
+            <img src="icds3.png" class="slide" style="width:100%; height:100%; object-fit:cover;">
+            <img src="icds4.png" class="slide" style="width:100%; height:100%; object-fit:cover;">
+            <img src="icds5.png" class="slide" style="width:100%; height:100%; object-fit:cover;">
+            <img src="icds6.png" class="slide" style="width:100%; height:100%; object-fit:cover;">
+            <img src="icds7.png" class="slide" style="width:100%; height:100%; object-fit:cover;">
         </div>
+    </div>
+
+    <!-- कॉलम 3: दाईं तरफ (महत्वपूर्ण सूचना) -->
+    <div class="home-column col-right">
         <aside class="notice-board">
-            <h3>महत्वपूर्ण सूचना</h3>
-            <marquee direction="up" scrollamount="2" height="300px">
-                <span class="notice-item">● पोषण ट्रैकर एप को नियमित अपडेट करें।</span>
-                <span class="notice-item">● गोदभराई दिवस  दिवस 7 तारीख </span>
-                <span class="notice-item">● ECCE दिवस 14 तारीख </span>
-                <span class="notice-item">● टीएचआर दिवस  15  तारीख </span>
-                <span class="notice-item">● अन्नप्राशन दिवस-19 तारीख </span>
-				<span class="notice-item">● शिशु  दिवस-19 तारीख </span>
+            <h3 style="color: #d50000; margin-top: 0;">महत्वपूर्ण सूचना</h3>
+            <marquee direction="up" scrollamount="2" height="250px">
+                <span class="notice-item" style="display:block; margin-bottom:10px;">● पोषण ट्रैकर एप को नियमित अपडेट करें।</span>
+                <span class="notice-item" style="display:block; margin-bottom:10px;">● गोदभराई दिवस दिवस 7 तारीख </span>
+                <span class="notice-item" style="display:block; margin-bottom:10px;">● ECCE दिवस 14 तारीख </span>
+                <span class="notice-item" style="display:block; margin-bottom:10px;">● टीएचआर दिवस 15 तारीख </span>
+                <span class="notice-item" style="display:block; margin-bottom:10px;">● अन्नप्राशन दिवस-19 तारीख </span>
+                <span class="notice-item" style="display:block; margin-bottom:10px;">● शिशु दिवस-19 तारीख </span>
             </marquee>
         </aside>
+<!-- विज्ञापन/अलर्ट बॉक्स -->
+        <div style="margin-top: 15px; padding: 10px; background: rgba(255,255,255,0.4); text-align: center; border-radius: 8px; border-right: 3px solid #ff1744;">
+            <small style="color: #555; font-weight: bold;">Ad / Alert</small>
+            <p style="margin: 5px 0; font-size: 13px; color: #b71c1c; font-weight: bold;">नियमित अपडेट चैक करते रहें।</p>
+        </div>
     </div>
 
-<!-- Enhanced Daily Menu Chart -->
-<div style="flex: 1.2; min-width: 350px; background: #ffffff; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); overflow: hidden; border: none; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
-    <!-- Gradient Header with Icon -->
-    <h2 style="background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); color: #ffffff; margin: 0; padding: 20px; text-align: center; font-size: 20px; letter-spacing: 1px;">
-        🍽️ Daily Menu Chart (दैनिक आहार)
-    </h2>
-    
-    <div style="overflow-x: auto;">
-        <table style="width: 100%; border-collapse: collapse; background-color: white;">
-            <thead>
-                <tr style="background-color: #f1f4f9; color: #2c3e50; border-bottom: 3px solid #3498db;">
-                    <th style="padding: 15px; text-align: left; font-weight: 700;">दिन (Day)</th>
-                    <th style="padding: 15px; text-align: left; font-weight: 700;">🍎 नाश्ता (Breakfast)</th>
-                    <th style="padding: 15px; text-align: left; font-weight: 700;">🍲 गर्म पका भोजन (Lunch)</th>
-                </tr>
-            </thead>
-            <tbody style="color: #444;">
-                <!-- Monday -->
-                <tr style="border-bottom: 1px solid #f0f0f0; transition: background 0.3s;">
-                    <td style="padding: 15px; font-weight: bold; color: #e67e22; background: #fffcf9;">सोमवार</td>
-                    <td style="padding: 15px;">🥜 भूना चना और मूंगफली</td>
-                    <td style="padding: 15px;">🍚 चावल का पुलाव</td>
-                </tr>
-                <!-- Tuesday -->
-                <tr style="border-bottom: 1px solid #f0f0f0; background-color: #f9fbff;">
-                    <td style="padding: 15px; font-weight: bold; color: #2980b9;">मंगलवार</td>
-                    <td style="padding: 15px;">🍌 फल <span style="color: #27ae60; font-weight: 600;">+ 🥛 दूध</span></td>
-                    <td style="padding: 15px;">🥘 आलू चना सब्जी, चावल</td>
-                </tr>
-                <!-- Wednesday -->
-                <tr style="border-bottom: 1px solid #f0f0f0;">
-                    <td style="padding: 15px; font-weight: bold; color: #e67e22; background: #fffcf9;">बुधवार</td>
-                    <td style="padding: 15px;">🌱 अंकुरित चना <span style="color: #c0392b; font-weight: 600;">+ 🥚 अंडा</span></td>
-                    <td style="padding: 15px;">🍛 सोयाबीन सब्जी, चावल</td>
-                </tr>
-                <!-- Thursday -->
-                <tr style="border-bottom: 1px solid #f0f0f0; background-color: #f9fbff;">
-                    <td style="padding: 15px; font-weight: bold; color: #2980b9;">गुरुवार</td>
-                    <td style="padding: 15px;">🍎 मौसमी फल <span style="color: #27ae60; font-weight: 600;">+ 🥛 दूध</span></td>
-                    <td style="padding: 15px;">🥣 रसियाव</td>
-                </tr>
-                <!-- Friday -->
-                <tr style="border-bottom: 1px solid #f0f0f0;">
-                    <td style="padding: 15px; font-weight: bold; color: #e67e22; background: #fffcf9;">शुक्रवार</td>
-                    <td style="padding: 15px;">🍉 मौसमी फल <span style="color: #c0392b; font-weight: 600;">+ 🥚 अंडा</span></td>
-                    <td style="padding: 15px;">🥗 कद्दू/साग दाल, चावल</td>
-                </tr>
-                <!-- Saturday -->
-                <tr style="background-color: #f9fbff;">
-                    <td style="padding: 15px; font-weight: bold; color: #2980b9;">शनिवार</td>
-                    <td style="padding: 15px;">🍊 मौसमी फल</td>
-                    <td style="padding: 15px;">🍲 खिचड़ी</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
 </div>
+<!-- यहाँ तक कॉपी करें -->
 
 
 
-<!-- Beneficiary Data Table -->
-<section class="data-table-section" style="padding: 40px 15px; font-family: 'Arial', sans-serif;">
-    <div style="max-width: 1000px; margin: 0 auto; background: #fff; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); overflow: hidden;">
-        <h2 style="background-color: #f1c40f; color: #333; margin: 0; padding: 15px; text-align: center; font-size: 22px; font-weight: bold;">गर्भवती एवं धात्री के लिए (For Pregnant & Lactating Mothers)</h2>
-        
-        <div style="overflow-x: auto;">
-            <table style="width: 100%; border-collapse: collapse; text-align: center; min-width: 800px;">
-                <thead>
-                    <tr style="background-color: #edbb99; border-bottom: 2px solid #333;">
-                        <th style="padding: 10px; border: 1px solid #333;">क्र.</th>
-                        <th style="padding: 10px; border: 1px solid #333;">सामाग्री (Items)</th>
-                        <th style="padding: 10px; border: 1px solid #333;">सामाग्री की मात्र (ग्राम में)</th>
-                        <th style="padding: 10px; border: 1px solid #333;">दर / किलो</th>
-                        <th style="padding: 10px; border: 1px solid #333;">खर्च ग्राम</th>
-                        <th style="padding: 10px; border: 1px solid #333;">लाभार्थी की संख्या</th>
-                        <th style="padding: 10px; border: 1px solid #333;">खर्च राशि</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td style="padding: 10px; border: 1px solid #333;">1</td>
-                        <td style="padding: 10px; border: 1px solid #333;">चावल</td>
-                        <td style="padding: 10px; border: 1px solid #333;">90</td>
-                        <td style="padding: 10px; border: 1px solid #333;">26</td>
-                        <td style="padding: 10px; border: 1px solid #333;">36000</td>
-                        <td rowspan="6" style="padding: 10px; border: 1px solid #333; font-size: 1.5em; font-weight: bold; background-color: #f9f9f9;">16</td>
-                        <td style="padding: 10px; border: 1px solid #333;">936</td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 10px; border: 1px solid #333;">2</td>
-                        <td style="padding: 10px; border: 1px solid #333;">मूंगदाल</td>
-                        <td style="padding: 10px; border: 1px solid #333;">40</td>
-                        <td style="padding: 10px; border: 1px solid #333;">80</td>
-                        <td style="padding: 10px; border: 1px solid #333;">16000</td>
-                        <td style="padding: 10px; border: 1px solid #333;">1280</td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 10px; border: 1px solid #333;">3</td>
-                        <td style="padding: 10px; border: 1px solid #333;">मसाला मिक्स</td>
-                        <td style="padding: 10px; border: 1px solid #333;">0.5</td>
-                        <td style="padding: 10px; border: 1px solid #333;">242</td>
-                        <td style="padding: 10px; border: 1px solid #333;">200</td>
-                        <td style="padding: 10px; border: 1px solid #333;">48.4</td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 10px; border: 1px solid #333;">4</td>
-                        <td style="padding: 10px; border: 1px solid #333;">सोयाबीन</td>
-                        <td style="padding: 10px; border: 1px solid #333;">15</td>
-                        <td style="padding: 10px; border: 1px solid #333;">90</td>
-                        <td style="padding: 10px; border: 1px solid #333;">6000</td>
-                        <td style="padding: 10px; border: 1px solid #333;">540</td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 10px; border: 1px solid #333;">5</td>
-                        <td style="padding: 10px; border: 1px solid #333;">नमक</td>
-                        <td style="padding: 10px; border: 1px solid #333;">2.5</td>
-                        <td style="padding: 10px; border: 1px solid #333;">20</td>
-                        <td style="padding: 10px; border: 1px solid #333;">1000</td>
-                        <td style="padding: 10px; border: 1px solid #333;">20</td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 10px; border: 1px solid #333;">6</td>
-                        <td style="padding: 10px; border: 1px solid #333;">सोयाबीन तेल</td>
-                        <td style="padding: 10px; border: 1px solid #333;">15</td>
-                        <td style="padding: 10px; border: 1px solid #333;">110</td>
-                        <td style="padding: 10px; border: 1px solid #333;">6000</td>
-                        <td style="padding: 10px; border: 1px solid #333;">660</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
-</section>
-
-
-
-<!-- Updated Malnourished Children Data Table (Beneficiary Count: 40) -->
-<section class="data-table-section" style="padding: 40px 15px; font-family: 'Arial', sans-serif;">
-    <div style="max-width: 1000px; margin: 0 auto; background: #fff; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); overflow: hidden;">
-        <h2 style="background-color: #ffff00; color: #333; margin: 0; padding: 15px; text-align: center; font-size: 22px; font-weight: bold;">06 माह से 03 वर्ष के सामान्य कुपोषित के लिए</h2>
-        
-        <div style="overflow-x: auto;">
-            <table style="width: 100%; border-collapse: collapse; text-align: center; min-width: 800px;">
-                <thead>
-                    <tr style="background-color: #f5b041; border-bottom: 2px solid #333;">
-                        <th style="padding: 10px; border: 1px solid #333;">क्र.</th>
-                        <th style="padding: 10px; border: 1px solid #333;">सामाग्री</th>
-                        <th style="padding: 10px; border: 1px solid #333;">सामाग्री की मात्र (ग्राम में)</th>
-                        <th style="padding: 10px; border: 1px solid #333;">दर / किलो</th>
-                        <th style="padding: 10px; border: 1px solid #333;">खर्च ग्राम</th>
-                        <th style="padding: 10px; border: 1px solid #333;">लाभार्थी की संख्या</th>
-                        <th style="padding: 10px; border: 1px solid #333;">खर्च राशि</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td style="padding: 10px; border: 1px solid #333;">1</td>
-                        <td style="padding: 10px; border: 1px solid #333;">चावल</td>
-                        <td style="padding: 10px; border: 1px solid #333;">75</td>
-                        <td style="padding: 10px; border: 1px solid #333;">26</td>
-                        <td style="padding: 10px; border: 1px solid #333;">75000</td>
-                        <td rowspan="6" style="padding: 10px; border: 1px solid #333; font-size: 1.5em; font-weight: bold; background-color: #ffffff;">40</td>
-                        <td style="padding: 10px; border: 1px solid #333;">1950</td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 10px; border: 1px solid #333;">2</td>
-                        <td style="padding: 10px; border: 1px solid #333;">मूंगदाल</td>
-                        <td style="padding: 10px; border: 1px solid #333;">30</td>
-                        <td style="padding: 10px; border: 1px solid #333;">80</td>
-                        <td style="padding: 10px; border: 1px solid #333;">30000</td>
-                        <td style="padding: 10px; border: 1px solid #333;">2400</td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 10px; border: 1px solid #333;">3</td>
-                        <td style="padding: 10px; border: 1px solid #333;">मसाला मिक्स</td>
-                        <td style="padding: 10px; border: 1px solid #333;">0.5</td>
-                        <td style="padding: 10px; border: 1px solid #333;">242</td>
-                        <td style="padding: 10px; border: 1px solid #333;">500</td>
-                        <td style="padding: 10px; border: 1px solid #333;">121</td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 10px; border: 1px solid #333;">4</td>
-                        <td style="padding: 10px; border: 1px solid #333;">सोयाबीन</td>
-                        <td style="padding: 10px; border: 1px solid #333;">20</td>
-                        <td style="padding: 10px; border: 1px solid #333;">90</td>
-                        <td style="padding: 10px; border: 1px solid #333;">20000</td>
-                        <td style="padding: 10px; border: 1px solid #333;">1800</td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 10px; border: 1px solid #333;">5</td>
-                        <td style="padding: 10px; border: 1px solid #333;">नमक</td>
-                        <td style="padding: 10px; border: 1px solid #333;">2</td>
-                        <td style="padding: 10px; border: 1px solid #333;">20</td>
-                        <td style="padding: 10px; border: 1px solid #333;">2000</td>
-                        <td style="padding: 10px; border: 1px solid #333;">40</td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 10px; border: 1px solid #333;">6</td>
-                        <td style="padding: 10px; border: 1px solid #333;">सोयाबीन तेल</td>
-                        <td style="padding: 10px; border: 1px solid #333;">10</td>
-                        <td style="padding: 10px; border: 1px solid #333;">110</td>
-                        <td style="padding: 10px; border: 1px solid #333;">10000</td>
-                        <td style="padding: 10px; border: 1px solid #333;">1100</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
-</section>
-
-
-
-
-
-
-<!-- Severely Malnourished Children Data Table -->
-<section class="data-table-section" style="padding: 40px 15px; font-family: 'Arial', sans-serif;">
-    <div style="max-width: 1000px; margin: 0 auto; background: #fff; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); overflow: hidden;">
-        <h2 style="background-color: #ffff00; color: #333; margin: 0; padding: 15px; text-align: center; font-size: 22px; font-weight: bold;">06 माह से 03 वर्ष के <span style="color: #ff0000;">अतिकुपोषित</span> के लिए</h2>
-        
-        <div style="overflow-x: auto;">
-            <table style="width: 100%; border-collapse: collapse; text-align: center; min-width: 800px;">
-                <thead>
-                    <tr style="background-color: #f5b041; border-bottom: 2px solid #333;">
-                        <th style="padding: 10px; border: 1px solid #333;">क्र.</th>
-                        <th style="padding: 10px; border: 1px solid #333;">सामाग्री</th>
-                        <th style="padding: 10px; border: 1px solid #333;">सामाग्री का मात्र (ग्राम में)</th>
-                        <th style="padding: 10px; border: 1px solid #333;">दर / किलो</th>
-                        <th style="padding: 10px; border: 1px solid #333;">खर्च ग्राम</th>
-                        <th style="padding: 10px; border: 1px solid #333;">लाभार्थी की संख्या</th>
-                        <th style="padding: 10px; border: 1px solid #333;">खर्च राशि</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td style="padding: 10px; border: 1px solid #333;">1</td>
-                        <td style="padding: 10px; border: 1px solid #333;">चावल</td>
-                        <td style="padding: 10px; border: 1px solid #333;">117.7</td>
-                        <td style="padding: 10px; border: 1px solid #333;">26</td>
-                        <td style="padding: 10px; border: 1px solid #333;">2942.5</td>
-                        <td rowspan="6" style="padding: 10px; border: 1px solid #333; font-size: 1.5em; font-weight: bold; background-color: #ffffff;">1</td>
-                        <td style="padding: 10px; border: 1px solid #333;">76.505</td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 10px; border: 1px solid #333;">2</td>
-                        <td style="padding: 10px; border: 1px solid #333;">मूंगदाल</td>
-                        <td style="padding: 10px; border: 1px solid #333;">53.5</td>
-                        <td style="padding: 10px; border: 1px solid #333;">80</td>
-                        <td style="padding: 10px; border: 1px solid #333;">1337.5</td>
-                        <td style="padding: 10px; border: 1px solid #333;">107</td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 10px; border: 1px solid #333;">3</td>
-                        <td style="padding: 10px; border: 1px solid #333;">मसाला मिक्स</td>
-                        <td style="padding: 10px; border: 1px solid #333;">1</td>
-                        <td style="padding: 10px; border: 1px solid #333;">242</td>
-                        <td style="padding: 10px; border: 1px solid #333;">25</td>
-                        <td style="padding: 10px; border: 1px solid #333;">6.05</td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 10px; border: 1px solid #333;">4</td>
-                        <td style="padding: 10px; border: 1px solid #333;">सोयाबीन</td>
-                        <td style="padding: 10px; border: 1px solid #333;">20</td>
-                        <td style="padding: 10px; border: 1px solid #333;">90</td>
-                        <td style="padding: 10px; border: 1px solid #333;">500</td>
-                        <td style="padding: 10px; border: 1px solid #333;">45</td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 10px; border: 1px solid #333;">5</td>
-                        <td style="padding: 10px; border: 1px solid #333;">नमक</td>
-                        <td style="padding: 10px; border: 1px solid #333;">3</td>
-                        <td style="padding: 10px; border: 1px solid #333;">20</td>
-                        <td style="padding: 10px; border: 1px solid #333;">75</td>
-                        <td style="padding: 10px; border: 1px solid #333;">1.5</td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 10px; border: 1px solid #333;">6</td>
-                        <td style="padding: 10px; border: 1px solid #333;">सोयाबीन तेल</td>
-                        <td style="padding: 10px; border: 1px solid #333;">20</td>
-                        <td style="padding: 10px; border: 1px solid #333;">110</td>
-                        <td style="padding: 10px; border: 1px solid #333;">500</td>
-                        <td style="padding: 10px; border: 1px solid #333;">55</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
-</section>
-
-
-<!-- Detailed Daily Menu with Quantities -->
-<section class="detailed-menu-section" style="padding: 40px 15px; font-family: 'Arial', sans-serif;">
-    <div style="max-width: 600px; margin: 0 auto; background: #fff; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); overflow: hidden; border: 1px solid #333;">
-        <div style="overflow-x: auto;">
-            <table style="width: 100%; border-collapse: collapse; text-align: center;">
-                <thead>
-                    <tr style="background-color: #d1d1d1; border-bottom: 2px solid #333;">
-                        <th style="padding: 10px; border: 1px solid #333; width: 30%;">दिन (Day)</th>
-                        <th style="padding: 10px; border: 1px solid #333; width: 40%;">सामाग्री का नाम</th>
-                        <th style="padding: 10px; border: 1px solid #333; width: 30%;">QUANTITY in gm</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <!-- Monday -->
-                    <tr>
-                        <td rowspan="6" style="background-color: #cc0000; color: #fff; font-weight: bold; border: 1px solid #333;">MONDAY</td>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #a2c4e9;">चावल</td>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #a2c4e9;">70</td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #a2c4e9;">चना</td>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #a2c4e9;">20</td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #a2c4e9;">हरी सब्जी</td>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #a2c4e9;">25</td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #a2c4e9;">तेल</td>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #a2c4e9;">5</td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #a2c4e9;">चना</td>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #a2c4e9;">20</td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #a2c4e9;">मूँगफली</td>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #a2c4e9;">15</td>
-                    </tr>
-
-                    <!-- Tuesday -->
-                    <tr>
-                        <td rowspan="4" style="background-color: #ffcc00; font-weight: bold; border: 1px solid #333;">TUESDAY</td>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #a2c4e9;">आलू</td>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #a2c4e9;">60</td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #a2c4e9;">चना</td>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #a2c4e9;">25</td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #a2c4e9;">चावल</td>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #a2c4e9;">70</td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #c4a2e9;">फल</td>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #c4a2e9;">1</td>
-                    </tr>
-
-                    <!-- Wednesday -->
-                    <tr>
-                        <td rowspan="7" style="background-color: #99cc33; font-weight: bold; border: 1px solid #333;">WEDNESDAY</td>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #f9cb9c;">चावल</td>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #f9cb9c;">60</td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #f9cb9c;">सोयाबीन सब्जी</td>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #f9cb9c;">20</td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #f9cb9c;">पायज टमाटर</td>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #f9cb9c;">25</td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #f9cb9c;">तेल</td>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #f9cb9c;">5</td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #f9cb9c;">चना</td>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #f9cb9c;">25</td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #f9cb9c;">गुड</td>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #f9cb9c;">20</td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #f9cb9c;">अंडा</td>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #f9cb9c;">1</td>
-                    </tr>
-
-                    <!-- Thursday -->
-                    <tr>
-                        <td rowspan="4" style="background-color: #00ccff; font-weight: bold; border: 1px solid #333;">THURSDAY</td>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #d9ead3;">चावल</td>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #d9ead3;">60</td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #d9ead3;">गुड</td>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #d9ead3;">30</td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #d9ead3;">मूँगफली</td>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #d9ead3;">15</td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #a2c4e9;">फल</td>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #a2c4e9;">1</td>
-                    </tr>
-
-                    <!-- Friday -->
-                    <tr>
-                        <td rowspan="6" style="background-color: #e06666; font-weight: bold; border: 1px solid #333;">FRIDAY</td>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #a2c4e9;">चावल</td>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #a2c4e9;">70</td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #a2c4e9;">दाल</td>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #a2c4e9;">25</td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #a2c4e9;">कद्दू</td>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #a2c4e9;">100</td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #a2c4e9;">तेल</td>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #a2c4e9;">5</td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #00b050; color: #fff;">दुग्ध</td>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #00b050; color: #fff;">0</td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #f4cccc;">अंडा</td>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #f4cccc;">1</td>
-                    </tr>
-
-                    <!-- Saturday -->
-                    <tr>
-                        <td rowspan="5" style="background-color: #b6d7a8; font-weight: bold; border: 1px solid #333;">SATURDAY</td>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #a2c4e9;">चावल</td>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #a2c4e9;">60</td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #a2c4e9;">दाल</td>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #a2c4e9;">20</td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #a2c4e9;">हरी सब्जी</td>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #a2c4e9;">25</td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #a2c4e9;">तेल</td>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #a2c4e9;">5</td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #a2c4e9;">फल</td>
-                        <td style="padding: 8px; border: 1px solid #333; background-color: #a2c4e9;">2</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
-</section>
-
-
-<!-- Public Holiday List Table (Left Side) -->
-<section style="padding: 20px; float: left; width: 45%; font-family: 'Arial', sans-serif;">
-    <div style="background: #fff; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); overflow: hidden; border: 1px solid #ddd;">
-        <h2 style="background-color: #d35400; color: #fff; margin: 0; padding: 15px; text-align: center; font-size: 20px;">सार्वजनिक अवकाश तालिका 2026</h2>
-        
-        <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 14px;">
-            <thead>
-                <tr style="background-color: #f2f2f2; border-bottom: 2px solid #333;">
-                    <th style="padding: 10px; border: 1px solid #ddd;">त्योहार/अवसर</th>
-                    <th style="padding: 10px; border: 1px solid #ddd;">तारीख</th>
-                    <th style="padding: 10px; border: 1px solid #ddd;">दिन</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td style="padding: 8px; border: 1px solid #ddd;">गणतंत्र दिवस</td>
-                    <td style="padding: 8px; border: 1px solid #ddd;">26 जनवरी</td>
-                    <td style="padding: 8px; border: 1px solid #ddd;">सोमवार</td>
-                </tr>
-                <tr style="background-color: #fafafa;">
-                    <td style="padding: 8px; border: 1px solid #ddd;">होली</td>
-                    <td style="padding: 8px; border: 1px solid #ddd;">03-04 मार्च</td>
-                    <td style="padding: 8px; border: 1px solid #ddd;">मंगलबार-बुधवार</td>
-                </tr>
-                <tr>
-                    <td style="padding: 8px; border: 1px solid #ddd;">ईद-उल-फितर</td>
-                    <td style="padding: 8px; border: 1px solid #ddd;">21 मार्च</td>
-                    <td style="padding: 8px; border: 1px solid #ddd;">शनिवार</td>
-                </tr>
-                <tr style="background-color: #fafafa;">
-                    <td style="padding: 8px; border: 1px solid #ddd;">बिहार दिवस</td>
-                    <td style="padding: 8px; border: 1px solid #ddd;">22 मार्च</td>
-                    <td style="padding: 8px; border: 1px solid #ddd;">रविवार</td>
-                </tr>
-                <tr>
-                    <td style="padding: 8px; border: 1px solid #ddd;">रामनवमी</td>
-                    <td style="padding: 8px; border: 1px solid #ddd;">27 मार्च</td>
-                    <td style="padding: 8px; border: 1px solid #ddd;">शुक्रवार</td>
-                </tr>
-                <tr style="background-color: #fafafa;">
-                    <td style="padding: 8px; border: 1px solid #ddd;">अम्बेडकर जयंती</td>
-                    <td style="padding: 8px; border: 1px solid #ddd;">14 अप्रैल</td>
-                    <td style="padding: 8px; border: 1px solid #ddd;">मंगलवार</td>
-                </tr>
-                <tr>
-                    <td style="padding: 8px; border: 1px solid #ddd;">ईदुज्जुहा (बकरीद)</td>
-                    <td style="padding: 8px; border: 1px solid #ddd;">28 मई</td>
-                    <td style="padding: 8px; border: 1px solid #ddd;">गुरुवार</td>
-                </tr>
-                <tr style="background-color: #fafafa;">
-                    <td style="padding: 8px; border: 1px solid #ddd;">स्वतंत्रता दिवस</td>
-                    <td style="padding: 8px; border: 1px solid #ddd;">15 अगस्त</td>
-                    <td style="padding: 8px; border: 1px solid #ddd;">शनिवार</td>
-                </tr>
-                <tr>
-                    <td style="padding: 8px; border: 1px solid #ddd;">गांधी जयंती</td>
-                    <td style="padding: 8px; border: 1px solid #ddd;">02 अक्टूबर</td>
-                    <td style="padding: 8px; border: 1px solid #ddd;">शुक्रवार</td>
-                </tr>
-                <tr style="background-color: #fafafa;">
-                    <td style="padding: 8px; border: 1px solid #ddd;">विजयादशमी (दशहरा)</td>
-                    <td style="padding: 8px; border: 1px solid #ddd;">20 अक्टूबर</td>
-                    <td style="padding: 8px; border: 1px solid #ddd;">मंगलवार</td>
-                </tr>
-                <tr>
-                    <td style="padding: 8px; border: 1px solid #ddd;">दीपावली</td>
-                    <td style="padding: 8px; border: 1px solid #ddd;">08 नवंबर</td>
-                    <td style="padding: 8px; border: 1px solid #ddd;">रविवार</td>
-                </tr>
-                <tr style="background-color: #fafafa;">
-                    <td style="padding: 8px; border: 1px solid #ddd;">छठ पूजा</td>
-                    <td style="padding: 8px; border: 1px solid #ddd;">15-16 नवंबर</td>
-                    <td style="padding: 8px; border: 1px solid #ddd;">रविवार-सोमवार</td>
-                </tr>
-                <tr>
-                    <td style="padding: 8px; border: 1px solid #ddd;">क्रिसमस</td>
-                    <td style="padding: 8px; border: 1px solid #ddd;">25 दिसंबर</td>
-                    <td style="padding: 8px; border: 1px solid #ddd;">शुक्रवार</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
 <script>
 
 function updateSiteHits() {
@@ -885,17 +587,39 @@ window.addEventListener('load', () => {
 
 
 
-<footer class="main-footer">
-	<center>  <div style="background: #34495e; color: white; padding: 5px 15px; border-radius: 20px; display: inline-block; font-size: 12px; margin-top: 10px;">
+<footer class="main-footer" style="
+    background: rgba(255, 255, 255, 0.15) !important; 
+    backdrop-filter: blur(10px) !important; 
+    -webkit-backdrop-filter: blur(10px) !important; 
+    border-top: 1px solid rgba(255, 255, 255, 0.3) !important; 
+    padding: 25px 0 !important; 
+    color: #1a252f !important; 
+    text-shadow: 0 1px 1px rgba(255,255,255,0.5);
+    box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.02);
+">
+<center>  
+        <div style="
+            background: rgba(255, 255, 255, 0.4); 
+            color: #004a99; 
+            padding: 8px 18px; 
+            border-radius: 30px; 
+            display: inline-block; 
+            font-size: 13px; 
+            margin-bottom: 15px; 
+            font-weight: bold;
+            border: 1px solid rgba(255,255,255,0.6);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+            letter-spacing: 0.5px;
+        ">
+	<center>  <div style="font-size: 14px; font-weight: 500; letter-spacing: 0.3px;">
     साइट विज़िटर संख्या: <span id="hit_counter_value">Loadin plz wait...</span>
 </div> </center>
-    <div> <Center> Design & Develop &copy;By Er.Viraj Kumar </Center></div>
+    <div> <Center> Design & Developed &copy;By Er.Viraj Kumar </Center></div>
     <div style="margin-top: 10px;">
        
     </div>
 </footer>
 </div>
-
 <!-- PAGE 2: SERVICES -->
 <div id="p2" class="page">
     <h2>ICDS बिहार की सेवाएँ</h2>
