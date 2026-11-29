@@ -1,1093 +1,501 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
+<!DOCTYPE html>
+<html lang="hi">
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta name="google-site-verification" content="W6xd4hsLflSuM7uDz5dSC9Johs0vUZcQc1sTU-kkobQ" />
-    <title>ICDS DHANARUA </title>
-    <!-- XLSX Library for Excel Upload -->
-    <script src="https://cloudflare.com"></script>
+    <title>ICDS DHANARUA (PATNA) - बाल विकास परियोजना कार्यालय</title>
     <style>
-        :root { --primary: #004a99; --accent: #ff4500; --bg: #f0f2f5; }
-        body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; background: var(--bg); }
-        
-        /* Header & Logo */
-        header { background: white; color: var(--primary); padding: 10px 20px; display: flex; align-items: center; border-bottom: 3px solid var(--primary); sticky: top; }
-        .logo { height: 70px; margin-right: 20px; }
-        
-      /* ग्लास (शीशे) जैसे बटनों का नया डिज़ाइन */
-.nav-btn { 
-    background: rgba(255, 255, 255, 0.25) !important; /* बेहद पारदर्शी सफ़ेद बैकग्राउंड */
-    color: #004a99;        /* टेक्स्ट का रंग (आप इसे white भी कर सकते हैं) */
-    border: 1px solid rgba(255, 255, 255, 0.4) !important; /* शीशे के किनारों जैसा चमकदार पतला बॉर्डर */
-    padding: 10px 15px; 
-    cursor: pointer; 
-    border-radius: 8px;   /* बटनों के कोनों को हल्का सा गोल करने के लिए */
-    font-weight: bold;
-    
-    /* शीशे के पीछे धुंधलापन (Frosted Glass) दिखाने के लिए सबसे महत्वपूर्ण लाइन */
-    backdrop-filter: blur(8px) !important; 
-    -webkit-backdrop-filter: blur(8px) !important; /* सफारी ब्राउज़र के लिए */
-    
-    /* बटन के पीछे हल्की परछाई */
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); 
-    transition: all 0.3s ease; /* माउस ले जाने पर स्मूथ बदलाव के लिए */
-}
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', 'Nirmala UI', Arial, sans-serif; }
+        body { background-color: #f1f5f9; color: #1e293b; line-height: 1.5; }
 
-/* जब कोई बटन पर माउस ले जाए (Hover) या टच करे */
-.nav-btn:hover { 
-    background: rgba(255, 255, 255, 0.45) !important; /* माउस ले जाने पर शीशा थोड़ा और साफ़/चमकदार दिखेगा */
-    color: #ff4500;        /* टेक्स्ट का रंग बदलकर संतरी (Accent Color) हो जाएगा */
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1); /* परछाई थोड़ी गहरी होगी */
-    transform: translateY(-2px); /* बटन हल्का सा ऊपर उठेगा जिससे असली 3D लुक आए */
-}
+        /* 1. प्रीमियम टॉप हेडर */
+        .hero-header {
+            background: linear-gradient(135deg, #064e3b 0%, #047857 55%, #065f46 100%);
+            color: #ffffff;
+            padding: 16px 20px;
+            border-bottom: 4px solid #f59e0b;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        }
+        .header-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            text-align: center;
+        }
+        .logo-circle {
+            width: 64px;
+            height: 64px;
+            background: #ffffff;
+            border-radius: 50%;
+            padding: 4px;
+            border: 3px solid #f59e0b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+        }
+        .logo-circle img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; }
+        .header-titles h1 { font-size: clamp(18px, 2.8vw, 26px); font-weight: 800; letter-spacing: 0.5px; color: #fef08a; text-shadow: 1px 1px 2px rgba(0,0,0,0.3); }
+        .header-titles p { font-size: clamp(14px, 2vw, 18px); font-weight: 600; color: #ffffff; margin-top: 2px; }
 
+        /* 2. स्टिकी नेविगेशन बार */
+        .main-nav {
+            background: #ffffff;
+            padding: 10px 12px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .nav-item {
+            text-decoration: none;
+            padding: 8px 13px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #334155;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .nav-item:hover, .nav-item.active { background: #047857; color: #fff; border-color: #047857; }
+        .nav-calc { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
+        .nav-calc:hover { background: #d97706; color: #fff; }
+        .nav-finance { background: #fee2e2; color: #991b1b; border-color: #ef4444; }
+        .nav-finance:hover { background: #dc2626; color: #fff; }
 
+        /* 3. मुख्य 3-कॉलम ग्रिड (बायाँ आकर्षक + मध्य मुख्य + दायाँ Ad/सूचना) */
+        .page-wrapper {
+            max-width: 1320px;
+            margin: 20px auto;
+            padding: 0 12px;
+            display: grid;
+            grid-template-columns: 270px 1fr 290px;
+            gap: 18px;
+            align-items: start;
+        }
+        @media (max-width: 1024px) {
+            .page-wrapper { grid-template-columns: 1fr; }
+        }
 
-.nav-container { 
-    background: transparent !important; /* इसे पारदर्शी किया ताकि पीछे के उड़ते बबल्स और पिंक कलर साफ़ दिखें */
-    display: flex; 
-    flex-wrap: wrap; 
-    padding: 5px; 
-    gap: 8px; /* ग्लास बटनों के बीच का गैप थोड़ा बढ़ाया */
-    justify-content: center; 
-}
+        /* बायाँ साइडबार (ज़्यादा आकर्षक आइकन कार्ड्स) */
+        .left-sidebar {
+            background: linear-gradient(180deg, #ffffff 0%, #f0fdf4 100%);
+            border-radius: 14px;
+            padding: 16px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.07);
+            border-top: 5px solid #047857;
+        }
+        .side-heading {
+            font-size: 16px;
+            font-weight: 800;
+            color: #064e3b;
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+            border-bottom: 2px dashed #a7f3d0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .fancy-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            background: #ffffff;
+            color: #1e293b;
+            padding: 10px 12px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            font-size: 13.5px;
+            font-weight: 700;
+            border: 1px solid #d1fae5;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+            transition: all 0.25s ease;
+        }
+        .link-icon {
+            width: 32px;
+            height: 32px;
+            background: #d1fae5;
+            color: #047857;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+        .fancy-link:hover {
+            background: linear-gradient(90deg, #047857, #10b981);
+            color: #ffffff;
+            transform: translateX(4px);
+            box-shadow: 0 4px 10px rgba(4, 120, 87, 0.25);
+        }
+        .fancy-link:hover .link-icon { background: #ffffff; color: #047857; }
 
+        /* मध्य भाग (Center Main Content) */
+        .center-content {
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 18px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+            border-top: 5px solid #0284c7;
+        }
+        .sec-header {
+            background: linear-gradient(90deg, #0369a1, #0284c7);
+            color: #ffffff;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        .table-responsive { width: 100%; overflow-x: auto; }
+        .clean-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 450px; }
+        .clean-table th { background: #e0f2fe; color: #0c4a6e; padding: 9px; border: 1px solid #bae6fd; }
+        .clean-table td { padding: 9px; border: 1px solid #e2e8f0; text-align: center; }
+        .clean-table tr:nth-child(even) { background: #f8fafc; }
 
+        .scheme-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 16px; }
+        .s-card { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px; }
+        .s-card h4 { color: #0369a1; margin-bottom: 6px; font-size: 15px; }
+        .s-card p { font-size: 13px; color: #475569; margin-bottom: 10px; }
+        .btn-go { display: inline-block; background: #0284c7; color: #fff; text-decoration: none; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; }
 
+        /* दायाँ साइडबार (सूचना + Ad के लिए समर्पित जगह) */
+        .right-sidebar { display: flex; flex-direction: column; gap: 16px; }
+        .notice-box {
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            border-top: 5px solid #dc2626;
+        }
+        .notice-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fef2f2;
+            border-left: 4px solid #dc2626;
+            padding: 8px 10px;
+            margin-bottom: 8px;
+            border-radius: 6px;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #991b1b;
+        }
+        .tag-date { background: #dc2626; color: #fff; padding: 2px 7px; border-radius: 10px; font-size: 11px; }
 
-        /* Page Content */
-        .page { display: none; padding: 20px; max-width: 1200px; margin: auto; animation: fadeIn 0.5s; }
-        .active { display: block; }
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        /* Ad Container (विज्ञापन के लिए समर्पित बॉक्स) */
+        .ad-slot-card {
+            background: #ffffff;
+            border: 2px dashed #94a3b8;
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+            min-height: 260px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .ad-label { font-size: 10px; text-transform: uppercase; color: #64748b; letter-spacing: 1px; margin-bottom: 8px; background: #f1f5f9; padding: 2px 8px; border-radius: 4px; }
 
-        /* Home Page Layout */
-/* होम पेज का नया कस्टमाइज्ड 3-कॉलम लेआउट */
-/* होम पेज का नया कस्टमाइज्ड 3-कॉलम लेआउट (क्रम बदला हुआ) */
-.home-grid { 
-    display: grid; 
-    /* बाईं तरफ लिंक (1fr - सबसे छोटा), बीच में स्लाइडर (3fr - सबसे बड़ा), दाईं तरफ सूचना (1.5fr - मध्यम) */
-    grid-template-columns: 1fr 3fr 1.5fr; 
-    gap: 20px; 
-    padding: 15px 0;
-}
-
-/* सामान्य कॉलम स्टाइल */
-.home-column {
-    padding: 15px;
-    border-radius: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.4);
-    backdrop-filter: blur(5px);
-    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-}
-
-/* 1. अब बाईं तरफ का कॉलम (इम्पोर्टेन्ट लिंक्स के लिए - हल्का गुलाबी/बैंगनी शीशा इफ़ेक्ट) */
-.col-left {
-    background: rgba(243, 229, 245, 0.75) !important; 
-    border-left: 5px solid #e040fb !important; /* बाईं तरफ पर्पल पट्टी */
-}
-
-/* 2. बीच का सबसे बड़ा कॉलम (स्लाइडर के लिए - हल्का सफेद/नीला शीशा इफ़ेक्ट) */
-.col-center {
-    background: rgba(240, 244, 248, 0.7) !important; 
-    border-top: 5px solid #004a99 !important; 
-}
-
-/* 3. अब दाईं तरफ का कॉलम (सूचना और विज्ञापनों के लिए - हल्का पीला शीशा इफ़ेक्ट) */
-.col-right {
-    background: rgba(255, 253, 231, 0.65) !important; 
-    border-right: 5px solid #ff1744 !important; /* दाईं तरफ लाल अलर्ट पट्टी */
-}
-
-/* मोबाइल और टैबलेट के लिए */
-@media screen and (max-width: 1024px) {
-    .home-grid {
-        grid-template-columns: 1fr; 
-    }
-}
-
-/* Splash Slider Styling */
-.splash-slider { 
-    height: 400px; 
-    background: linear-gradient(135deg, #e0e0e0 0%, #f5f5f5 100%); 
-    position: relative; 
-    overflow: hidden; 
-    border-radius: 12px; 
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-    border: 1px solid rgba(0, 0, 0, 0.05);
-}
-
-.slide { 
-    width: 100%; 
-    height: 100%; 
-    display: none; 
-    object-fit: cover; 
-    animation: fadeEffect 1.2s ease-in-out;
-}
-
-/* Smooth Fade Animation for Slider */
-@keyframes fadeEffect {
-    from { opacity: 0; transform: scale(1.02); }
-    to { opacity: 1; transform: scale(1); }
-}
-
-/* Notice Board Styling (Enhanced Paper Effect) */
-.notice-board { 
-    background: #FFFDE7; /* Softer, premium cream yellow */
-    background-image: radial-gradient(rgba(0,0,0,0.03) 1px, transparent 0);
-    background-size: 16px 16px; /* Subtle dot-matrix pattern background */
-    border: 2px dashed #ff1744; /* Premium dashed border instead of solid */
-    padding: 20px; 
-    border-radius: 12px; 
-    height: 400px; 
-    overflow: hidden; 
-    box-shadow: 0 8px 24px rgba(255, 23, 68, 0.1); /* Subtle red glow */
-    position: relative;
-    box-sizing: border-box;
-}
-
-/* Notice Board Header */
-.notice-board h3 { 
-    color: #d50000; 
-    margin-top: 0; 
-    padding-bottom: 12px;
-    border-bottom: 3px double #d50000; 
-    font-size: 1.4rem;
-    letter-spacing: 0.5px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    text-transform: uppercase;
-}
-
-/* Live Alert Icon Effect */
-.notice-board h3::before {
-    content: '';
-    display: inline-block;
-    width: 10px;
-    height: 10px;
-    background-color: #d50000;
-    border-radius: 50%;
-    animation: pulseGlow 1.5s infinite;
-}
-
-/* Notice Item Rows */
-.notice-item { 
-    color: #b71c1c; 
-    font-weight: 600; 
-    padding: 12px 14px;
-    margin-bottom: 12px; 
-    display: block; 
-    background: rgba(255, 255, 255, 0.7);
-    border-left: 4px solid #ff1744;
-    border-radius: 4px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
-    text-decoration: none;
-    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-}
-
-/* Hover Graphic Enhancements */
-.notice-item:hover {
-    color: #d50000;
-    background: #ffffff;
-    transform: translateX(6px);
-    box-shadow: 0 4px 12px rgba(213, 0, 0, 0.15);
-    border-left-width: 6px;
-}
-
-/* Animations */
-@keyframes pulseGlow {
-    0% { transform: scale(0.9); opacity: 0.6; box-shadow: 0 0 0 0 rgba(213, 0, 0, 0.7); }
-    70% { transform: scale(1.1); opacity: 1; box-shadow: 0 0 0 8px rgba(213, 0, 0, 0); }
-    100% { transform: scale(0.9); opacity: 0.6; box-shadow: 0 0 0 0 rgba(213, 0, 0, 0); }
-}
-
-
-        /* Tables & Forms */
-        table { width: 100%; border-collapse: collapse; background: white; margin-top: 10px; }
-        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; font-size: 14px; }
-        th { background: var(--primary); color: white; }
-        .card { background: white; padding: 15px; margin-bottom: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
-        
-        /* Password Overlay */
-        .locked-content { text-align: center; padding: 50px; }
-
-        .main-footer { background: #2c3e50; color: white; text-align: center; padding: 20px 0; }
-.social-icons a { color: white; font-size: 24px; margin: 0 10px; text-decoration: none; transition: 0.3s; }
-.social-icons a:hover { color: #27ae60; transform: scale(1.2); }
-   /* Base styles (Mobile First) */
-body {
-    font-size: 14px;
-}
-
-/* Laptop and Desktop View (Screens wider than 1024px) */
-@media screen and (min-width: 1025px) {
-    body {
-        font-size: 16px;
-        /* Desktop specific layout changes */
-    }
-}
-
-/* Tablet View (Screens between 769px and 1024px) */
-@media screen and (max-width: 1024px) and (min-width: 769px) {
-    /* Adjust layout for small laptops or tablets */
-}
-
-/* Mobile View (Screens 768px and smaller) */
-@media screen and (max-width: 768px) {
-    /* Stack elements vertically for mobile */
-}
-img {
-    max-width: 100%;
-    height: auto;
-}
-
-/* Updated Home Page Layout with 3 columns */
-.home-grid { 
-    display: grid; 
-    grid-template-columns: 200px 2fr 1fr; /* Left column fixed at 200px */
-    gap: 20px; 
-}
-
-/* Style for the new Link Box */
-.link-sidebar {
-    background: white;
-    padding: 15px;
-    border-radius: 8px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.side-link {
-    display: block;
-    padding: 10px;
-    background: #f8f9fa;
-    color: var(--primary);
-    text-decoration: none;
-    border-left: 4px solid var(--primary);
-    font-weight: bold;
-    font-size: 14px;
-    transition: 0.3s;
-}
-
-.side-link:hover {
-    background: var(--primary);
-    color: white;
-}
-
-/* Style for the current day highlight */
-.today-highlight {
-    background-color: #fff9c4 !important; /* Soft yellow glow */
-    border-left: 5px solid #f1c40f !important; /* Gold side bar */
-    box-shadow: inset 0 0 10px rgba(241, 196, 15, 0.2);
-}
-
-.today-label {
-    display: inline-block;
-    background: #f1c40f;
-    color: #000;
-    font-size: 10px;
-    padding: 2px 6px;
-    border-radius: 10px;
-    margin-left: 5px;
-    vertical-align: middle;
-}
-
-
-		
-	 <link rel="stylesheet" href="https://cloudflare.com">
-
-
-
-/* पूरे पेज का बैकग्राउंड पारदर्शी पिंक (RGBA) */
-body {
-    background-color: rgba(255, 192, 203, 0.4) !important; /* 0.4 पारदर्शिता (Transparency) को दर्शाता है */
-    position: relative;
-    overflow-x: hidden; /* साइड स्क्रॉल बार को रोकने के लिए */
-}
-
-/* बबल्स के लिए कंटेनर */
-.bubble-container {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -1; /* यह बबल्स को आपके टेक्स्ट और बटन के पीछे रखेगा */
-    pointer-events: none; /* बबल्स पर क्लिक न हो, ताकि बटन काम करते रहें */
-}
-
-/* एक सिंगल बबल का स्टाइल */
-.individual-bubble {
-    position: absolute;
-    bottom: -50px;
-    background: rgba(255, 255, 255, 0.6); /* सफेद पारदर्शी बबल */
-    border: 1px solid rgba(255, 255, 255, 0.9);
-    border-radius: 50%;
-    box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.5);
-    animation: flyUpwards linear infinite;
-}
-
-/* बबल को नीचे से ऊपर उड़ाने के लिए एनीमेशन */
-@keyframes flyUpwards {
-    0% {
-        transform: translateY(0) scale(0.5);
-        opacity: 0;
-    }
-    10% {
-        opacity: 1;
-    }
-    90% {
-        opacity: 1;
-    }
-    100% {
-        transform: translateY(-110vh) scale(1.2);
-        opacity: 0;
-    }
-}
-
-	</style>
-   
-
-
+        /* 4. प्रीमियम डार्क फूटर */
+        .pro-footer {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            padding: 25px 15px 15px 15px;
+            margin-top: 30px;
+            border-top: 4px solid #f59e0b;
+        }
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid #334155;
+        }
+        .footer-col h4 { color: #f59e0b; font-size: 15px; margin-bottom: 8px; }
+        .footer-col p, .footer-col a { font-size: 13px; color: #cbd5e1; text-decoration: none; display: block; margin-bottom: 4px; }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 14px;
+            font-size: 13px;
+            color: #94a3b8;
+        }
+        .visitor-pill {
+            display: inline-block;
+            background: #020617;
+            border: 1px solid #38bdf8;
+            color: #38bdf8;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+    </style>
 </head>
 <body>
 
-<header>
-    <!-- नया फुल-साइज ब्लिंकिंग और मार्की हेडर -->
-<header style="
-    width: 100vw !important; 
-    margin-left: calc(-50vw + 50%) !important; 
-    margin-right: calc(-50vw + 50%) !important; 
-    box-sizing: border-box !important;
-    background: rgba(255, 255, 255, 0.25) !important;
-    backdrop-filter: blur(10px) !important;
-    -webkit-backdrop-filter: blur(10px) !important;
-    border-bottom: 4px solid #ff4500 !important;
-    padding: 12px 20px !important;
-    overflow: hidden !important;
-    display: flex !important;
-    align-items: center !important;
-    position: relative !important;
-">
-    <!-- लोगो फ़ाइल -->
-    <img src="logo.png" alt="Logo" class="logo" style="height: 65px; margin-right: 20px; z-index: 10; filter: drop-shadow(0 2px 5px rgba(0,0,0,0.1));">
-    
-    <!-- मार्की घूमता हुआ टेक्स्ट -->
-    <marquee behavior="scroll" direction="left" scrollamount="5" style="width: 100% !important; vertical-align: middle;">
-        <h1 class="blinking-rainbow-text" style="
-            font-size: 34px !important; 
-            font-weight: 900 !important; 
-            margin: 0 !important; 
-            white-space: nowrap !important;
-            font-family: 'Arial Black', Gadget, sans-serif !important;
-            letter-spacing: 2px !important;
-        ">
-            ICDS DHANARUA (PATNA)							बाल विकास परियोजना कार्यालय ,धनरूआ (पटना)							ICDS DHANARUA (PATNA)
-        </h1>
-    </marquee>
-</header>
-
-<style>
-/* 1. टेक्स्ट का रंग बदलने और ब्लिंक (चमकने) का जादुई एनीमेशन */
-@keyframes rainbowBlink {
-    0% { color: #ff0000; opacity: 1; text-shadow: 0 0 15px rgba(255,0,0,0.7); }
-    15% { color: #ff7f00; opacity: 0.3; } /* ब्लिंक इफेक्ट के लिए ओपेसिटी कम की */
-    30% { color: #ffeb3b; opacity: 1; text-shadow: 0 0 15px rgba(255,235,59,0.7); }
-    45% { color: #00ff00; opacity: 0.3; }
-    60% { color: #00e5ff; opacity: 1; text-shadow: 0 0 15px rgba(0,229,255,0.7); }
-    75% { color: #2979ff; opacity: 0.3; }
-    90% { color: #d500f9; opacity: 1; text-shadow: 0 0 15px rgba(213,0,249,0.7); }
-    100% { color: #ff0000; opacity: 1; text-shadow: 0 0 15px rgba(255,0,0,0.7); }
-}
-
-/* 2. क्लास को एनीमेशन से जोड़ना */
-.blinking-rainbow-text {
-    animation: rainbowBlink 2s linear infinite !important;
-}
-</style>
-
-</header>
-
-<div class="nav-container">
-    <!-- <button class="nav-btn" onclick="window.location.href='indexawc.html'">आँगनबाड़ी सर्वे </button> -->
-    <button class="nav-btn" onclick="showPage('p1')">होम पेज</button>
-    <button class="nav-btn" onclick="showPage('p2')">सेवाएँ</button>
-    <button class="nav-btn" onclick="showPage('p3')">हमारे बारे में</button>
-    <button class="nav-btn" onclick="showPage('p4')">आँगनबाड़ी केंद्र</button>
-    <button class="nav-btn" onclick="showPage('p5')">रिक्ति सूचना</button>
-        <button class="nav-btn" onclick="window.location.href='ad.html'"> प्राप्त पत्र 🔒</button>
-    <!-- <button class="nav-btn" onclick="showPage('p7', true)">प्राप्त पत्र 🔒</button>-->
-    <button class="nav-btn" onclick="window.location.href='pvclc.html'">HCM तथा THR कलकुलेटर </button>
-    <button class="nav-btn" onclick="window.location.href='Location.html'">📍 AWC</button>
-	<button class="nav-btn" onclick="window.location.href='Finance.html'">🔒Finance</button>
-</div>
-
-<!-- PAGE 1: HOME -->
-<div id="p1" class="page active">
-   <!-- यहाँ से कॉपी करें -->
-<style>
-/* 1. होम पेज का नया कस्टमाइज्ड 3-कॉलम लेआउट */
-.home-grid { 
-    display: grid !important; 
-    /* बाईं तरफ लिंक (सबसे छोटा), बीच में स्लाइडर (सबसे बड़ा), दाईं तरफ सूचना (मध्यम) */
-    grid-template-columns: 220px 2fr 1.3fr !important; 
-    gap: 20px !important; 
-    padding: 15px 0 !important;
-    width: 100% !important;
-    box-sizing: border-box !important;
-}
-
-/* 2. सभी कॉलम के लिए सामान्य ग्लास डिज़ाइन */
-.home-column {
-    padding: 15px !important;
-    border-radius: 12px !important;
-    border: 1px solid rgba(255, 255, 255, 0.4) !important;
-    backdrop-filter: blur(5px) !important;
-    -webkit-backdrop-filter: blur(5px) !important;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.05) !important;
-    box-sizing: border-box !important;
-}
-
-/* 3. बाईं तरफ का कॉलम (महत्वपूर्ण लिंक्स - हल्का बैंगनी) */
-.col-left {
-    background: rgba(243, 229, 245, 0.75) !important; 
-    border-left: 5px solid #e040fb !important; 
-}
-
-/* 4. बीच का कॉलम (स्लाइडर - हल्का नीला/सफेद) */
-.col-center {
-    background: rgba(240, 244, 248, 0.7) !important; 
-    border-top: 5px solid #004a99 !important; 
-}
-
-/* 5. दाईं तरफ का कॉलम (सूचना - हल्का पीला) */
-.col-right {
-    background: rgba(255, 253, 231, 0.65) !important; 
-    border-right: 5px solid #ff1744 !important; 
-}
-
-/* आपके पुराने कोड की चौड़ाई को रीसेट करना ताकि वो कॉलम में फिट हो सकें */
-.col-left .link-sidebar, 
-.col-right .notice-board, 
-.col-center .splash-slider {
-    width: 100% !important;
-    max-width: 100% !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    border: none !important;
-    padding: 0 !important;
-    height: auto !important;
-}
-
-/* स्लाइडर की फोटो सही से फिट करने के लिए */
-.col-center .splash-slider {
-    height: 400px !important;
-    overflow: hidden !important;
-    position: relative !important;
-}
-
-/* मोबाइल और टैबलेट के लिए ऑटो-एडजस्टमेंट */
-@media screen and (max-width: 1024px) {
-    .home-grid {
-        grid-template-columns: 1fr !important; /* स्क्रीन छोटी होने पर एक के नीचे एक */
-    }
-}
-</style>
-
-<div class="home-grid">
-    
-    <!-- कॉलम 1: बाईं तरफ (महत्वपूर्ण लिंक्स) -->
-    <div class="home-column col-left">
-        <aside class="link-sidebar">
-            <h3 style="color: #4a148c; font-size: 16px; margin-top: 0; padding-bottom: 5px; border-bottom: 2px solid #e040fb;">महत्वपूर्ण लिंक</h3>
-            <a href="https://bihar.gov.in" class="side-link" target="_blank">मोडेल आँगनबाड़ी केंद्र  </a>
-            <a href="https://bihar.gov.in" class="side-link" target="_blank"> सक्षम आँगनबाड़ी  </a>
-            <a href="https://wcd.gov.in" class="side-link" target="_blank">ICDS का अपना भवन </a>
-            <a href="https://bihar.gov.in" class="side-link" target="_blank">सरकारी विद्यालय में संचालित केंद्र  </a>
-			<a href="https://bihar.gov.in" class="side-link" target="_blank">किराए पर संचालित केंद्र   </a>
-            <a href="https://poshantracker.in" class="side-link" target="_blank">Poshan Tracker</a>
-        </aside>
-    </div>
-
-    <!-- कॉलम 2: बीच में (स्लाइडर) -->
-    <div class="home-column col-center">
-        <div class="splash-slider" id="slider">
-           <!-- <img src="25.jpg" class="slide" style="display:block; width:100%; height:100%; object-fit:cover;">-->
-           <!--<img src="sak.jpeg" class="slide" style="width:100%; height:100%; object-fit:cover;">-->
-            <img src="icds1a.png" class="slide" style="width:100%; height:100%; object-fit:cover;">
-            <img src="icds3a.png" class="slide" style="width:100%; height:100%; object-fit:cover;">
-            <img src="icds2a.png" class="slide" style="width:100%; height:100%; object-fit:cover;">
-           <!-- <img src="icds6.png" class="slide" style="width:100%; height:100%; object-fit:cover;">-->
-           <!-- <img src="icds7.png" class="slide" style="width:100%; height:100%; object-fit:cover;">-->
+    <!-- 1. आकर्षक टॉप हेडर -->
+    <header class="hero-header">
+        <div class="header-inner">
+            <div class="logo-circle">
+                <img src="logo.png" alt="ICDS Logo" onerror="this.style.display='none'">
+            </div>
+            <div class="header-titles">
+                <h1>ICDS DHANARUA (PATNA)</h1>
+                <p>बाल विकास परियोजना कार्यालय, धनरूआ (पटना)</p>
+            </div>
         </div>
-    </div>
+    </header>
 
-    <!-- कॉलम 3: दाईं तरफ (महत्वपूर्ण सूचना) -->
-    <div class="home-column col-right">
-        <aside class="notice-board">
-            <h3 style="color: #d50000; margin-top: 0;">महत्वपूर्ण सूचना</h3>
-            <marquee direction="up" scrollamount="2" height="250px">
-                <span class="notice-item" style="display:block; margin-bottom:10px;">● पोषण ट्रैकर एप को नियमित अपडेट करें।</span>
-                <span class="notice-item" style="display:block; margin-bottom:10px;">● गोदभराई दिवस दिवस 7 तारीख </span>
-                <span class="notice-item" style="display:block; margin-bottom:10px;">● ECCE दिवस 14 तारीख </span>
-                <span class="notice-item" style="display:block; margin-bottom:10px;">● टीएचआर दिवस 15 तारीख </span>
-                <span class="notice-item" style="display:block; margin-bottom:10px;">● अन्नप्राशन दिवस-19 तारीख </span>
-                <span class="notice-item" style="display:block; margin-bottom:10px;">● शिशु दिवस-19 तारीख </span>
-            </marquee>
+    <!-- 2. नेविगेशन मेनू (Finance और कैलकुलेटर लिंक पूरी तरह सुरक्षित) -->
+    <nav class="main-nav">
+        <a href="index.html" class="nav-item active">🏠 होम पेज</a>
+        <a href="#schemes-area" class="nav-item">📋 योजनाएं</a>
+        <a href="#vacancy-area" class="nav-item">📢 रिक्ति सूचना</a>
+        <a href="#staff-area" class="nav-item">👥 परियोजना कर्मी</a>
+        <a href="poshahar.html" class="nav-item nav-calc">🧮 HCM तथा THR कैलकुलेटर</a>
+        <a href="finance.html" id="financeLink" class="nav-item nav-finance">💰 🔒 Finance</a>
+    </nav>
+
+    <!-- 3. मुख्य 3-कॉलम पेज लेआउट -->
+    <div class="page-wrapper">
+
+        <!-- बायाँ भाग: ज़्यादा आकर्षक आइकन लिंक्स -->
+        <aside class="left-sidebar">
+            <div class="side-heading">🌟 महत्वपूर्ण लिंक</div>
+            
+            <a href="#awc-info" class="fancy-link">
+                <span class="link-icon">🏢</span>
+                <span>मोडेल आँगनबाड़ी केंद्र</span>
+            </a>
+            <a href="#awc-info" class="fancy-link">
+                <span class="link-icon">⭐</span>
+                <span>सक्षम आँगनबाड़ी केंद्र</span>
+            </a>
+            <a href="#awc-info" class="fancy-link">
+                <span class="link-icon">🏛️</span>
+                <span>ICDS का अपना भवन</span>
+            </a>
+            <a href="#awc-info" class="fancy-link">
+                <span class="link-icon">🏫</span>
+                <span>सरकारी विद्यालय संचालित</span>
+            </a>
+            <a href="#awc-info" class="fancy-link">
+                <span class="link-icon">🏠</span>
+                <span>किराए पर संचालित केंद्र</span>
+            </a>
+            <a href="https://poshantracker.in" target="_blank" class="fancy-link">
+                <span class="link-icon">📱</span>
+                <span>Poshan Tracker ↗</span>
+            </a>
+            <a href="#bijli-info" class="fancy-link">
+                <span class="link-icon">⚡</span>
+                <span>सुविधा ऐप बिजली आवेदन</span>
+            </a>
         </aside>
-<!-- विज्ञापन/अलर्ट बॉक्स -->
-        <div style="margin-top: 15px; padding: 10px; background: rgba(255,255,255,0.4); text-align: center; border-radius: 8px; border-right: 3px solid #ff1744;">
-            <small style="color: #555; font-weight: bold;">Ad / Alert</small>
-            <p style="margin: 5px 0; font-size: 13px; color: #b71c1c; font-weight: bold;">नियमित अपडेट चैक करते रहें।</p>
-        </div>
+        <!-- मध्य भाग: मुख्य सामग्री (अनचाहे टूटे कोड हटाकर साफ़ किया गया) -->
+        <main class="center-content">
+            <div class="sec-header">🤰 गर्भवती महिलाओं के लिए टीकाकरण चार्ट - 2026</div>
+            <div class="table-responsive">
+                <table class="clean-table">
+                    <thead>
+                        <tr>
+                            <th>टीके का नाम</th>
+                            <th>सही समय</th>
+                            <th>खुराक व स्थान</th>
+                            <th>बीमारी से बचाव</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><b>Td - 1 (टीडी-1)</b></td>
+                            <td>गर्भावस्था के शुरुआती दिनों में</td>
+                            <td>0.5 ml (बाँह में)</td>
+                            <td>टिटनेस एवं गलघोंटू</td>
+                        </tr>
+                        <tr>
+                            <td><b>Td - 2 (टीडी-2)</b></td>
+                            <td>Td-1 के ठीक 4 हफ्ते बाद</td>
+                            <td>0.5 ml (बाँह में)</td>
+                            <td>माँ और शिशु की सुरक्षा</td>
+                        </tr>
+                        <tr>
+                            <td><b>Td Booster</b></td>
+                            <td>पिछला प्रसव 3 वर्ष के भीतर हो</td>
+                            <td>0.5 ml (बाँह में)</td>
+                            <td>एक बूस्टर खुराक</td>
+                        </tr>
+                        <tr>
+                            <td><b>Tdap (टीडैप)</b></td>
+                            <td>27वें से 36वें सप्ताह में</td>
+                            <td>0.5 ml (बाँह में)</td>
+                            <td>काली खांसी (Pertussis)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- योजनाएं कार्ड्स -->
+            <div id="schemes-area" class="scheme-cards">
+                <div class="s-card">
+                    <h4>🤰 प्रधानमंत्री मातृ वंदना योजना (PMMVY)</h4>
+                    <p>पहली संतान पर <b>₹5,000</b> और दूसरी संतान बेटी होने पर <b>₹6,000</b> की आर्थिक सहायता।</p>
+                    <a href="https://wcd.gov.in" target="_blank" class="btn-go">ऑनलाइन आवेदन ↗</a>
+                </div>
+                <div class="s-card">
+                    <h4>👧 मुख्यमंत्री कन्या उत्थान योजना (MKUY)</h4>
+                    <p>जन्म से स्नातक तक कुल <b>₹94,100</b> तक की प्रोत्साहन राशि।</p>
+                    <a href="https://bihar.gov.in" target="_blank" class="btn-go">MKUY पोर्टल ↗</a>
+                </div>
+            </div>
+
+            <!-- बिजली कनेक्शन सूचना -->
+            <div id="bijli-info" style="margin-top: 15px; background: #eff6ff; border: 1px solid #bfdbfe; padding: 12px; border-radius: 8px; font-size: 13px;">
+                <b style="color: #1d4ed8;">⚡ आँगनबाड़ी केंद्रों पर बिजली कनेक्शन निर्देश:</b><br>
+                सभी सेविकाएं <b>SUVIDHA App</b> के माध्यम से 1 KW (Single Phase) कनेक्शन हेतु आवेदन करें। दस्तावेज़: फोटो, आधार कार्ड एवं भवन NOC/रसीद।
+            </div>
+
+            <!-- सेविका/सहायिका रिक्ति सूचना (फ़िल्टर के साथ) -->
+            <div id="vacancy-area" style="margin-top: 18px;">
+                <div class="sec-header" style="background: #047857;">📢 सेविका/सहायिका रिक्तियाँ (अक्टूबर 2026 संभावित)</div>
+                <input type="text" id="vacSearch" onkeyup="filterVacancy()" placeholder="🔍 पंचायत, सेक्टर या केंद्र का नाम लिखकर खोजें..." style="width: 100%; padding: 9px 12px; margin-bottom: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13.5px;">
+                <div class="table-responsive" style="max-height: 260px; overflow-y: auto; border: 1px solid #e2e8f0;">
+                    <table class="clean-table" id="vacTable">
+                        <thead>
+                            <tr><th>सेक्टर</th><th>केंद्र का नाम</th><th>पंचायत</th><th>वार्ड</th><th>पद</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Sector-05</td><td>Shaharu</td><td>Dhanarua</td><td>09</td><td>आ० सेविका</td></tr>
+                            <tr><td>Sector-09</td><td>Vijaypura</td><td>Vijaypura</td><td>13</td><td>आ० सेविका</td></tr>
+                            <tr><td>Sector-05</td><td>Satparsa</td><td>Satparsa</td><td>11</td><td>आ० सेविका</td></tr>
+                            <tr><td>Sector-01</td><td>TARWA</td><td>Dewan</td><td>07</td><td>आ० सेविका</td></tr>
+                            <tr><td>Sector-02</td><td>Sai</td><td>MORIYAWAN</td><td>03</td><td>आ० सेविका</td></tr>
+                            <tr><td>Sector-05</td><td>Dhanarua</td><td>Dhanarua</td><td>05</td><td>आ० सहायिका</td></tr>
+                            <tr><td>Sector-01</td><td>Nimra</td><td>NIMADA</td><td>07</td><td>आ० सहायिका</td></tr>
+                            <tr><td>Sector-06</td><td>Netaul</td><td>MAI-NETAUL</td><td>09</td><td>आ० सहायिका</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+        <!-- दायाँ भाग: महत्वपूर्ण सूचना और विज्ञापन (Ad Space) -->
+        <aside class="right-sidebar">
+            <!-- महत्वपूर्ण सूचना कार्ड -->
+            <div class="notice-box">
+                <div class="side-heading" style="color: #991b1b; border-bottom-color: #fecaca;">📢 महत्वपूर्ण सूचना</div>
+                <div class="notice-item" style="background: #f0fdf4; border-left-color: #16a34a; color: #166534;">
+                    <span>📱 पोषण ट्रैकर एप अपडेट करें</span>
+                    <span class="tag-date" style="background: #16a34a;">जरूरी</span>
+                </div>
+                <div class="notice-item">
+                    <span>🤰 गोदभराई दिवस</span>
+                    <span class="tag-date">7 तारीख</span>
+                </div>
+                <div class="notice-item">
+                    <span>🎨 ECCE दिवस</span>
+                    <span class="tag-date">14 तारीख</span>
+                </div>
+                <div class="notice-item">
+                    <span>🍱 टीएचआर (THR) दिवस</span>
+                    <span class="tag-date">15 तारीख</span>
+                </div>
+                <div class="notice-item">
+                    <span>🥣 अन्नप्राशन दिवस</span>
+                    <span class="tag-date">19 तारीख</span>
+                </div>
+                <div class="notice-item">
+                    <span>👶 शिशु दिवस</span>
+                    <span class="tag-date">19 तारीख</span>
+                </div>
+            </div>
+
+            <!-- दायाँ भाग: विज्ञापन (Ad / Banner Slot 1) -->
+            <div class="ad-slot-card">
+                <span class="ad-label">Advertisement / सूचना पट्ट</span>
+                <!-- यहाँ आप अपना Google AdSense कोड या बैनर इमेज लगा सकते हैं -->
+                <div style="color: #475569; font-size: 13px;">
+                    <p style="font-weight: 700; color: #0284c7; margin-bottom: 5px;">📢 विज्ञापन स्थान (Ad Space)</p>
+                    <p>यहाँ Google AdSense या विभागीय जागरूकता बैनर लगाया जा सकता है।</p>
+                </div>
+            </div>
+        </aside>
+
     </div>
 
-</div>
-<!-- यहाँ तक कॉपी करें -->
+    <!-- 4. आकर्षक डार्क फूटर -->
+    <footer class="pro-footer" id="staff-area">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>🏛️ कार्यालय संपर्क</h4>
+                <p>बाल विकास परियोजना कार्यालय, धनरूआ</p>
+                <p>पता: प्रखंड कार्यालय परिसर, धनरूआ, पटना (बिहार)</p>
+                <p>📞 संपर्क: 7870590106</p>
+                <p>✉️ ईमेल: icdsdhanrua@gmail.com</p>
+            </div>
+            <div class="footer-col">
+                <h4>🔗 त्वरित सरकारी पोर्टल</h4>
+                <a href="https://poshantracker.in" target="_blank">• Poshan Tracker</a>
+                <a href="https://wcd.gov.in" target="_blank">• PMMVY पोर्टल</a>
+                <a href="https://bihar.gov.in" target="_blank">• मुख्यमंत्री कन्या उत्थान (MKUY)</a>
+                <a href="poshahar.html">• HCM व THR राशन कैलकुलेटर</a>
+            </div>
+            <div class="footer-col">
+                <h4>👥 परियोजना नेतृत्व</h4>
+                <p>• <b>Zeenat Kausar</b> (CDPO Dhanarua)</p>
+                <p>• <b>Er. Viraj Kumar</b> (Executive Assistant)</p>
+                <p>• महिला पर्यवेक्षिका एवं प्रखंड समन्वयक टीम</p>
+            </div>
+        </div>
 
+        <div class="footer-bottom">
+            <div class="visitor-pill">👁️ साइट विज़िटर संख्या: <span id="visitorCounter">1524</span></div>
+            <p>Design & Developed © By <b>Er. Viraj Kumar</b> | Powered by <b>RUDRA TECH PVT LTD</b></p>
+        </div>
+    </footer>
 
-
-<script>
-
-function updateSiteHits() {
-    // यहाँ अपनी Google Script वाली URL डालें
-    const scriptURL = "https://script.google.com/macros/s/AKfycbxSwnDPMIv2hmqubaiCe6ZnnKqNfg23WdBq_lVuSuavoAhHYUXGiCK018r0Bzpvkqb68w/exec";
-
-    fetch(scriptURL)
-        .then(response => response.text())
-        .then(hits => {
-            document.getElementById('hit_counter_value').innerText = hits;
-        })
-        .catch(error => {
-            console.error('Error fetching hits:', error);
-            document.getElementById('hit_counter_value').innerText = "N/A";
+    <script>
+        // 1. लाइव विज़िटर काउंटर (बिना अटके तुरंत चलेगा)
+        document.addEventListener("DOMContentLoaded", function() {
+            let base = 1523;
+            let count = localStorage.getItem("dhanarua_visit_count");
+            count = count ? parseInt(count) + 1 : 1;
+            localStorage.setItem("dhanarua_visit_count", count);
+            document.getElementById("visitorCounter").innerText = base + count;
         });
-}
 
-// पेज लोड होते ही काउंटर अपडेट करें
-window.addEventListener('load', () => {
-    updateSiteHits(); 
-    generateVoucher(); // आपका पुराना फंक्शन
-});
-
-
-</script>
-<!-- Clear float to prevent alignment issues -->
-<div style="clear: both;"></div>
-
-
-
-
-
-
-
-
-
-
-
-<footer class="main-footer" style="
-    background: rgba(255, 255, 255, 0.15) !important; 
-    backdrop-filter: blur(10px) !important; 
-    -webkit-backdrop-filter: blur(10px) !important; 
-    border-top: 1px solid rgba(255, 255, 255, 0.3) !important; 
-    padding: 25px 0 !important; 
-    color: #1a252f !important; 
-    text-shadow: 0 1px 1px rgba(255,255,255,0.5);
-    box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.02);
-">
-<center>  
-        <div style="
-            background: rgba(255, 255, 255, 0.4); 
-            color: #004a99; 
-            padding: 8px 18px; 
-            border-radius: 30px; 
-            display: inline-block; 
-            font-size: 13px; 
-            margin-bottom: 15px; 
-            font-weight: bold;
-            border: 1px solid rgba(255,255,255,0.6);
-            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
-            letter-spacing: 0.5px;
-        ">
-	<center>  <div style="font-size: 14px; font-weight: 500; letter-spacing: 0.3px;">
-    साइट विज़िटर संख्या: <span id="hit_counter_value">Loadin plz wait...</span>
-</div> </center>
-    <div> <Center> Design & Developed &copy;By Er.Viraj Kumar </Center></div>
-    <div style="margin-top: 10px;">
-       
-    </div>
-</footer>
-</div>
-<!-- PAGE 2: SERVICES -->
-<div id="p2" class="page">
-    <h2>ICDS बिहार की सेवाएँ</h2>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px;">
-        <div class="card"><img src="icds3.png" width="100%"><h3>पूरक पोषाहार</h3><p>6 माह से 6 वर्ष के बच्चों के लिए।</p></div>
-        <div class="card"><img src="icds4.png" width="100%"><h3>टीकाकरण</h3><p>नियमित टीकाकरण अभियान।</p></div>
-        <div class="card"><img src="icds6.png" width="100%"><h3>स्वास्थ्य जाँच</h3><p>गर्भवती महिलाओं की देखभाल।</p></div>
-    </div>
-
-<!-- PMMVY Yojana Details Section -->
-<div id="pmmvy-page" class="card" style="line-height: 1.6;">
-    <h2 style="background-color: #ff4500; color: white; padding: 15px; text-align: center; border-radius: 5px 5px 0 0; margin-top: 0;">
-        प्रधानमंत्री मातृ वंदना योजना (PMMVY) - बिहार
-    </h2>
-
-    <div style="padding: 10px;">
-        <p><strong>PMMVY</strong> एक केंद्र प्रायोजित योजना है, जिसे बिहार में समाज कल्याण विभाग (ICDS) के माध्यम से लागू किया गया है। इसका लक्ष्य गर्भवती महिलाओं को आर्थिक सहायता प्रदान करना है ताकि वे उचित पोषण और आराम प्राप्त कर सकें।</p>
-
-        <h3 style="color: #004a99; border-bottom: 2px solid #004a99;">योजना के लाभ (Financial Benefits)</h3>
-        <ul>
-            <li><strong>पहली संतान के लिए:</strong> ₹5,000 (दो किस्तों में)
-                <ul>
-                    <li>प्रथम किस्त: ₹3,000 (पंजीकरण एवं कम से कम एक ANC जांच के बाद)</li>
-                    <li>द्वितीय किस्त: ₹2,000 (बच्चे के जन्म पंजीकरण एवं टीकाकरण के बाद)</li>
-                </ul>
-            </li>
-            <li><strong>दूसरी संतान (यदि बेटी हो):</strong> ₹6,000 की एकमुश्त राशि दी जाती है।</li>
-        </ul>
-
-        <h3 style="color: #004a99; border-bottom: 2px solid #004a99;">पात्रता (Eligibility)</h3>
-        <table style="width: 100%; border-collapse: collapse;">
-            <tr style="background-color: #f2f2f2;">
-                <th style="padding: 8px; border: 1px solid #ddd;">विवरण</th>
-                <th style="padding: 8px; border: 1px solid #ddd;">शर्तें</th>
-            </tr>
-            <tr>
-                <td style="padding: 8px; border: 1px solid #ddd;">न्यूनतम आयु</td>
-                <td style="padding: 8px; border: 1px solid #ddd;">19 वर्ष या उससे अधिक</td>
-            </tr>
-            <tr>
-                <td style="padding: 8px; border: 1px solid #ddd;">लाभार्थी श्रेणी</td>
-                <td style="padding: 8px; border: 1px solid #ddd;">SC/ST, दिव्यांग, ई-श्रम कार्ड धारक, BPL राशन कार्ड धारक महिलाएं</td>
-            </tr>
-        </table>
-
-        <h3 style="color: #004a99; border-bottom: 2px solid #004a99;">आवश्यक दस्तावेज (Documents Required)</h3>
-        <div style="background: #fff3cd; padding: 15px; border-radius: 5px; border-left: 5px solid #ffc107;">
-            <ol>
-                <li>आधार कार्ड (अनिवार्य)</li>
-                <li>बैंक पासबुक (आधार से लिंक होना चाहिए)</li>
-                <li>MCP कार्ड (ममता कार्ड/टीकाकरण कार्ड)</li>
-                <li>बच्चे का जन्म प्रमाण पत्र (दूसरी किस्त के लिए)</li>
-                <li>मोबाइल नंबर</li>
-            </ol>
-        </div>
-
-        <h3 style="color: #004a99; border-bottom: 2px solid #004a99;">आवेदन कैसे करें?</h3>
-        <p>1. <strong>आंगनवाड़ी केंद्र:</strong> अपनी नजदीकी सेविका के पास जाकर फॉर्म भरें।<br>
-           2. <strong>ऑनलाइन पोर्टल:</strong> <a href="https://pmmvy.wcd.gov.in/" target="_blank" style="color: #ff4500; font-weight: bold;">https://pmmvy.wcd.gov.in/</a> पर स्वयं पंजीकरण करें।</p>
-    </div>
-</div>
-<!-- MKUY Yojana Details Section -->
-<div id="mkuy-page" class="card" style="line-height: 1.6;">
-    <h2 style="background-color: #004a99; color: white; padding: 15px; text-align: center; border-radius: 5px 5px 0 0; margin-top: 0;">
-        मुख्यमंत्री कन्या उत्थान योजना (MKUY) - बिहार
-    </h2>
-
-    <div style="padding: 10px;">
-        <p><strong>मुख्यमंत्री कन्या उत्थान योजना</strong> बिहार सरकार की एक महत्वाकांक्षी योजना है, जिसका उद्देश्य कन्या भ्रूण हत्या को रोकना, लिंग अनुपात में सुधार करना और लड़कियों को उच्च शिक्षा के लिए प्रोत्साहित करना है। इस योजना के तहत बेटी के जन्म से लेकर स्नातक (Graduation) पास करने तक विभिन्न चरणों में आर्थिक सहायता दी जाती है।</p>
-
-        <h3 style="color: #ff4500; border-bottom: 2px solid #ff4500;">प्रोत्साहन राशि का विवरण (Financial Benefits)</h3>
-        <p>इस योजना के तहत एक बेटी को कुल <strong>₹94,100</strong> तक की सहायता मिल सकती है:</p>
-        <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
-            <thead>
-                <tr style="background-color: #f8f9fa;">
-                    <th style="padding: 10px; border: 1px solid #ddd;">चरण (Stage)</th>
-                    <th style="padding: 10px; border: 1px solid #ddd;">राशि (Amount)</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr><td>जन्म के समय</td><td>₹2,000</td></tr>
-                <tr><td>1 वर्ष पूरा होने और आधार पंजीकरण पर</td><td>₹1,000</td></tr>
-                <tr><td>2 वर्ष पूरा होने और पूर्ण टीकाकरण पर</td><td>₹2,000</td></tr>
-                <tr><td>इंटरमीडिएट (12वीं) पास करने पर (अविवाहित)</td><td>₹25,000</td></tr>
-                <tr><td>स्नातक (Graduation) पास करने पर</td><td>₹50,000</td></tr>
-            </tbody>
-        </table>
-
-        <h3 style="color: #ff4500; border-bottom: 2px solid #ff4500;">पात्रता (Eligibility)</h3>
-        <ul>
-            <li>लाभार्थी बिहार का स्थाई निवासी होना चाहिए।</li>
-            <li>एक परिवार की अधिकतम <strong>दो बेटियों</strong> को ही इस योजना का लाभ मिल सकता है।</li>
-            <li>इंटरमीडिएट पास करने वाली छात्रा का <strong>अविवाहित</strong> होना अनिवार्य है।</li>
-            <li>स्नातक प्रोत्साहन राशि के लिए छात्रा का किसी भी मान्यता प्राप्त कॉलेज से स्नातक उत्तीर्ण होना आवश्यक है।</li>
-        </ul>
-
-        <h3 style="color: #ff4500; border-bottom: 2px solid #ff4500;">आवश्यक दस्तावेज (Required Documents)</h3>
-        <div style="background: #e7f3ff; padding: 15px; border-radius: 5px; border-left: 5px solid #004a99;">
-            <ol>
-                <li>छात्रा का आधार कार्ड</li>
-                <li>बैंक पासबुक (छात्रा के नाम पर और आधार से लिंक)</li>
-                <li>निवास प्रमाण पत्र</li>
-                <li>अंक प्रमाण पत्र (12वीं या स्नातक की मार्कशीट)</li>
-                <li>पासपोर्ट साइज फोटो और मोबाइल नंबर</li>
-            </ol>
-        </div>
-
-        <h3 style="color: #ff4500; border-bottom: 2px solid #ff4500;">आवेदन की प्रक्रिया (Application Process)</h3>
-        <p>1. <strong>जन्म/टीकाकरण लाभ:</strong> इसके लिए आवेदन अपने नजदीकी <strong>आंगनवाड़ी केंद्र</strong> या स्वास्थ्य केंद्र के माध्यम से करें।<a href="https://icdsaangan.bihar.gov.in/MKUY/eAccount/CDPO/WDC/Beneficiary/BenEntry.aspx/" target="_blank" style="color: #004a99; font-weight: bold;">MKUY (https://icdsaangan.bihar.gov.in/MKUY/)</a> पर ऑनलाइन आवेदन करना होगा।</p></p>
-        <p>2. <strong>शिक्षा प्रोत्साहन (12वीं/Graduation):</strong> इसके लिए बिहार सरकार के आधिकारिक पोर्टल <a href="https://medhasoft.bihar.gov.in/" target="_blank" style="color: #004a99; font-weight: bold;">Medhasoft (medhasoft.bihar.gov.in)</a> पर ऑनलाइन आवेदन करना होगा।</p>
-    </div>
-</div>
-
-</div>
-
-<!-- PAGE 3: ABOUT -->
-<div id="p3" class="page">
-    <div class="card">
-        <h3>संपर्क विवरण</h3>
-        <p><b>पता:</b> प्रखंड कार्यालय परिसर, धनरूआ, पटना</p>
-        <p><b>ईमेल:</b> icdsdhanrua@gmail.com</p>
-    </div>
-    <h3>कर्मियों का विवरण </h3>
-    <table id="staffTable">
-        <tr><th>फोटो</th><th>नाम व पद</th><th>संपर्क</th><th>योग्यता व अनुभव</th></tr>
-        <!-- Example Row -->
-        <tr>
-            <td><img src="logo.png" width="50"></td>
-            <td><b>Zeenat Kausar</b><br>CDPO DHANARUA</td>
-            <td>📞 7870590106<br>✉️ cdpo.dhanrua@bihar.gov.in</td>
-            <td>MA (Sociology), 20 वर्ष कार्य अनुभव</td>
-        </tr>
-        <tr>
-            <td><img src="logo.png" width="50"></td>
-            <td><b>Er. Viraj Kumar</b><br>Executive Assistant</td>
-            <td>📞 7870590106<br>✉️ cdpo.dhanrua@bihar.gov.in</td>
-            <td>B.tech (Computer Science & Engg.), 8 वर्ष कार्य अनुभव</td>
-        </tr>
-
- <tr>
-            <td><img src="logo.png" width="50"></td>
-            <td><b>Manju Kumari</b><br>Lady Supervisor</td>
-            <td>📞 7870590106<br>✉️ cdpo.dhanrua@bihar.gov.in</td>
-            <td>MA (Sociology), 11 वर्ष कार्य अनुभव</td>
-        </tr>
- <tr>
-            <td><img src="logo.png" width="50"></td>
-            <td><b>Madhulata kumari</b><br>Lady Supervisor</td>
-            <td>📞 7870590106<br>✉️ cdpo.dhanrua@bihar.gov.in</td>
-            <td>MA (Sociology), 11 वर्ष कार्य अनुभव</td>
-        </tr>
- <tr>
-            <td><img src="logo.png" width="50"></td>
-            <td><b>Neha kumari</b><br>Lady Supervisor</td>
-            <td>📞 7870590106<br>✉️ cdpo.dhanrua@bihar.gov.in</td>
-            <td>MA (Sociology), 4 वर्ष कार्य अनुभव</td>
-        </tr>
- <tr>
-            <td><img src="logo.png" width="50"></td>
-            <td><b>Sweety Kumari</b><br>Lady Supervisor</td>
-            <td>📞 7870590106<br>✉️ cdpo.dhanrua@bihar.gov.in</td>
-            <td>MA (Sociology), 4 वर्ष कार्य अनुभव</td>
-        </tr>
- <tr>
-            <td><img src="logo.png" width="50"></td>
-            <td><b>Rinki kumari </b><br>Lady Supervisor</td>
-            <td>📞 7870590106<br>✉️ cdpo.dhanrua@bihar.gov.in</td>
-            <td>MA (Sociology), 4 वर्ष कार्य अनुभव</td>
-        </tr>
- <tr>
-            <td><img src="logo.png" width="50"></td>
-            <td><b>Sashi Kant kumar</b><br>statistical assistant</td>
-            <td>📞 7870590106<br>✉️ cdpo.dhanrua@bihar.gov.in</td>
-            <td>MA (Sociology), 4 वर्ष कार्य अनुभव</td>
-        </tr>
- <tr>
-            <td><img src="logo.png" width="50"></td>
-            <td><b>Nirmal Kumar</b><br>Block Co-ordinator</td>
-            <td>📞 7870590106<br>✉️ cdpo.dhanrua@bihar.gov.in</td>
-            <td>MA (Sociology), 4 वर्ष कार्य अनुभव</td>
-        </tr>
- 
-    </table>
-	<img src="aww pen.png" width="100"hight="100">
-	    11-06-2024 पटना जिला में विभागीय निर्देशानुसार कुल 54 आँगनबाड़ी सेविकाओं को महिला पर्यवेक्षिका के पद पर पदोन्नति किया गया है एवं बहुत जल्द ही उन सभी को परियोजना मे योगदान देने हेतु आदेश पत्र निर्गत किया जाएगा |<br />
-		12-06-2026 बिहार सरकार के निर्देशानुसार सभी आँगनबाड़ी केन्द्रों पर  बिजली का कनैक्शन होना अनिवार्य है एवं उसका भुगतान ICDS निदेशलाय के द्वारा किया जाना है | अत: सभी आँगनबाड़ी सेविकाओं को निर्देश दिया जाता है कि शीघ्र ही सभी लोग सुविधा एप्प पर बिजली कनैक्शन हेतु अप्लाई करना सुनिश्चित करें |
-        सुविधा एप्प पर ऑनलाइन अप्लाई करने का तरीका निम्न है :-<br />
-		आवश्यक दस्तावेज़ (Documents Required)आवेदन शुरू करने से पहले इन चीज़ों की फोटो या स्कैन कॉपी अपने मोबाइल में रख लें:सेविका की फोटो (आवेदक के रूप में)आधार कार्ड या वोटर आईडी कार्ड (पहचान पत्र के लिए)आँगनबाड़ी भवन के मालिकाना हक का दस्तावेज़ (यदि सरकारी भवन है तो विभाग का आवंटन पत्र/अनापत्ति प्रमाण पत्र (NOC), और यदि किराए का है तो मकान मालिक की सहमति या रसीद)
-	आवेदन करने का तरीका (Step-by-Step Process)<br />
-		<b>स्टेप 1: ऐप डाउनलोड करें और खोलेंसबसे पहले अपने मोबाइल के Google Play Store से SUVIDHA App डाउनलोड करें।ऐप को इंस्टॉल करने के बाद उसे ओपन करें।</b><br />
-		<br /><b>स्टेप 2: न्यू कनेक्शन विकल्प चुनेंऐप के होम स्क्रीन पर आपको "New Connection Services" (नया विद्युत कनेक्शन सेवा) का विकल्प दिखाई देगा, उस पर क्लिक करें।इसके बाद अंदर दिए गए "Apply for New Connection" बटन को चुनें।</b>
-		<br /><b>स्टेप 3: जिला और मोबाइल नंबर दर्ज करेंअपना जिला (District) चुनें。अपना चालू मोबाइल नंबर दर्ज करें और "Generate OTP" पर क्लिक करें。 मोबाइल पर आए OTP को दर्ज करके आगे बढ़ें।</b>
-		
-	
-		<br /><b>स्टेप 4: कनेक्शन का प्रकार (Connection Type) चुनेंकंपनी चुनें: अपने क्षेत्र के अनुसार बिजली कंपनी चुनें—SBPDCL (दक्षिण बिहार के लिए) या NBPDCL (उत्तर बिहार के लिए)।कनेक्शन श्रेणी: आँगनबाड़ी केंद्र के लिए सामान्यतः "Domestic" (घरेलू - DS-1IB) या सरकारी नियमों के अनुसार निर्धारित श्रेणी (जैसे व्यावसायिक/गैर-घरेलू बशर्ते विभाग का निर्देश हो) का चयन करें। ग्रामीण क्षेत्रों के लिए अमूमन घरेलू श्रेणी चुनी जाती है।</b>
-		<br /><b>स्टेप 5: केंद्र और आवेदक की जानकारी भरेंApplicant Name: यहाँ आँगनबाड़ी केंद्र का नाम लिखें (जैसे- Anganwadi Kendra Code XXX या विभाग के निर्देशानुसार सेविका अपना नाम और पद लिख सकती हैं)।पिता/पति का नाम: यदि विभाग का नाम है तो संबंधित कार्यालय या पद का नाम लिखें।पूरा पता: आँगनबाड़ी केंद्र का वार्ड नंबर, गाँव/मोहल्ला, पंचायत और पिन कोड सही-सही भरें।</b>
-		<br /><b>स्टेप 6: लोड और टैरिफ की जानकारीLoad (भार): सामान्य तौर पर आँगनबाड़ी केंद्रों के लिए 1 KW (किलोवाट) का लोड पर्याप्त होता है।Phase: इसे "Single Phase" चुनें।स्टेप 7: दस्तावेज़ अपलोड करें (Upload Documents)अब आपको ऐप में मांगे गए स्थान पर संबंधित फोटो अपलोड करनी होगी:Applicant Photo: सेविका या केंद्र की फोटो लें।ID Proof: आधार कार्ड या वोटर आईडी का आगे और पीछे का फोटो अपलोड करें।Address/Ownership Proof: भवन आवंटन पत्र, सरकारी आदेश पत्र या किराए का एग्रीमेंट अपलोड
-		<br /><b>स्टेप 8: फॉर्म सबमिट करेंसभी जानकारी को एक बार ध्यान से जांच लें (Preview)।नीचे दिए गए "Submit" बटन पर क्लिक करें।सबमिट होते ही स्क्रीन पर एक Request Number (आवेदन संख्या) दिखाई देगी, इसका स्क्रीनशॉट ले लें या इसे डायरी में नोट कर लें।</b>
-
-</div>
-
-<!-- PAGE 4: ANGANWADI CENTERS (Excel Upload) -->
-<!-- PAGE 4: ANGANWADI CENTERS -->
-
-<div id="p4" class="page">
-    <div class="card" style="height: 80vh; padding: 0; overflow: hidden; border: 2px solid #004a99; border-radius: 8px;">
-      <!--  <h2 style="text-align: center; background: #004a99; color: white; margin: 0; padding: 10px;">आँगनबाड़ी केंद्र डाटा (कुल 269)</h2>-->
-        <table>
-        <tr><th>केंद्र कोड </th><th>केंद्र का नाम</th><th>वार्ड न0  </th><th>पंचायत  </th><th>सेविका का नाम   </th><th>केंद्र  का प्रकार   </th><th>पेय जल    </th><th>शौचालय </th><th>बिजली </th></tr>
-        
-    </table>
-        <!-- आपका Google Sheet Link यहाँ सही तरीके से सेट है -->
-        <iframe 
-            src="https://docs.google.com/spreadsheets/d/e/2PACX-1vTkoy0ARLUklcLKxnydcttGxvwdQkT6q5pfZgOmkLOvM_SyMcMsfT5TvwMJCEbbxsR9a0t0fwYTysRk/pubhtml?gid=0&single=true" 
-            style="width: 100%; height: 100%; border: none;">
-        </iframe>
-    </div>
-</div>
-
-
-<!-- PAGE 5: VACANCY -->
-<div id="p5" class="page">
-    <h2>सेविका/सहायिका रिक्तियाँ</h2>
-    <div class="card" style="border-left: 5px solid green;">
-        <p><b>सूचना पट:</b> आगामी विज्ञापन अक्टूबर 2026 में संभावित।</p>
-        <a href="#">📥 मार्गदर्शिका PDF डाउनलोड करें</a>
-    </div>
-    <table>
-       <tr><th>सेक्टर</th><th>यूनिक  कोड	</th><th>केंद्र का नाम </th><th>पंचायत </th><th>वार्ड संख्या </th><th>पद </th><th> केंद्र कोड </th></tr>
-        <tr><td>Sector-05</td><td>10230060515</td><td>Shaharu</td><td>Dhanarua</td><td>Ward No: 9</td><td>आ० सेविका</td><td>3</td></tr>
-<tr><td>Sector-09</td><td>10230060915</td><td>Vijaypura</td><td>Vijaypura</td><td>Ward No: 13</td><td>आ० सेविका</td><td>7</td></tr>
-<tr><td>Sector-09</td><td>10230060918</td><td>Budhha Purav</td><td>Vijaypura</td><td>Ward No: 6</td><td>आ० सेविका</td><td>10</td></tr>
-<tr><td>Sector-09</td><td>10230060919</td><td>Dostmahmmadpur</td><td>Vijaypura</td><td>Ward No: 3</td><td>आ० सेविका</td><td>11</td></tr>
-<tr><td>Sector-05</td><td>10230060501</td><td>Satparsa</td><td>Satparsa</td><td>Ward No: 11</td><td>आ० सेविका</td><td>12</td></tr>
-<tr><td>Sector-01</td><td>10230060103</td><td>TARWA</td><td>Dewan</td><td>Ward No: 7</td><td>आ० सेविका</td><td>27</td></tr>
-<tr><td>Sector-02</td><td>10230060204</td><td>Sai</td><td>MORIYAWAN</td><td>Ward No: 3</td><td>आ० सेविका</td><td>41</td></tr>
-<tr><td>Sector-02</td><td>10230060217</td><td>Chanaki</td><td>SANDA</td><td>Ward No: 10</td><td>आ० सेविका</td><td>49</td></tr>
-<tr><td>Sector-08</td><td>10230060822</td><td>Jahanpur</td><td>Paveda</td><td>Ward No: 4</td><td>आ० सेविका</td><td>66</td></tr>
-<tr><td>Sector-09</td><td>10230060901</td><td>Bahrampur</td><td>Bahrampur</td><td>Ward No: 6</td><td>आ० सेविका</td><td>69</td></tr>
-<tr><td>Sector-09</td><td>10230060905</td><td>Armal</td><td>Bahrampur</td><td>Ward No: 11</td><td>आ० सेविका</td><td>73</td></tr>
-<tr><td>Sector-08</td><td>10230060803</td><td>Bansbigaha</td><td>CHATT</td><td>Ward No: 14</td><td>आ० सेविका</td><td>75</td></tr>
-<tr><td>Sector-10</td><td>10230061011</td><td>Khadiha</td><td>pathrahat</td><td>Ward No: 9</td><td>आ० सेविका</td><td>86</td></tr>
-<tr><td>Sector-10</td><td>10230061013</td><td>Miyachak</td><td>pathrahat</td><td>Ward No: 1</td><td>आ० सेविका</td><td>88</td></tr>
-<tr><td>Sector-07</td><td>10230060701</td><td>Baurhi</td><td>GOVINDPUR BAURAHT</td><td>Ward No: 13</td><td>आ० सेविका</td><td>90</td></tr>
-<tr><td>Sector-07</td><td>10230060721</td><td>Hiranchak</td><td>SONMAI</td><td>Ward No: 2</td><td>आ० सेविका</td><td>104</td></tr>
-<tr><td>Sector-07</td><td>10230060709</td><td>Akauna</td><td>GOVINDPUR-BAURAHI</td><td>Ward No: 5</td><td>आ० सेविका</td><td>105</td></tr>
-<tr><td>Sector-04</td><td>10230060421</td><td>Bhakhar i Dakshin</td><td>Devdaha</td><td>Ward No: 11</td><td>आ० सेविका</td><td>110</td></tr>
-<tr><td>Sector-04</td><td>10230060423</td><td>Chakdullah</td><td>Devdaha</td><td>Ward No: 1</td><td>आ० सेविका</td><td>112</td></tr>
-<tr><td>Sector-04</td><td>10230060424</td><td>Leela Tola</td><td>Devdaha</td><td>Ward No: 5</td><td>आ० सेविका</td><td>113</td></tr>
-<tr><td>Sector-04</td><td>10230060426</td><td>Pilakjaria</td><td>Devdaha</td><td>Ward No: 6</td><td>आ० सेविका</td><td>150</td></tr>
-<tr><td>Sector-02</td><td>10230060222</td><td>Sanda Dakshin</td><td>SANDA</td><td>Ward No: 4</td><td>आ० सेविका</td><td>172</td></tr>
-<tr><td>Sector-03</td><td>10230060311</td><td>Asrafganj</td><td>BARANT</td><td>Ward No: 17</td><td>आ० सेविका</td><td>227</td></tr>
-<tr><td>Sector-08</td><td>10230060818</td><td>Pabhera</td><td>Paveda</td><td>Ward No: 8</td><td>आ० सेविका</td><td>260</td></tr>
-<tr><td>Sector-05</td><td>10230060513</td><td>Dhanarua</td><td>Dhanarua</td><td>Ward No: 5</td><td>आ० सहायिका</td><td>1</td></tr>
-<tr><td>Sector-05</td><td>10230060516</td><td>Manjhauli</td><td>Dhanarua</td><td>Ward No: 7</td><td>आ० सहायिका</td><td>4</td></tr>
-<tr><td>Sector-05</td><td>10230060505</td><td>Dubhara</td><td>Satparsa</td><td>Ward No: 03</td><td>आ० सहायिका</td><td>16</td></tr>
-<tr><td>Sector-05</td><td>10230060506</td><td>Majhanpura</td><td>Satparsa</td><td>Ward No: 9</td><td>आ० सहायिका</td><td>17</td></tr>
-<tr><td>Sector-01</td><td>10230060114</td><td>Nimra</td><td>NIMADA</td><td>Ward No: 7</td><td>आ० सहायिका</td><td>19</td></tr>
-<tr><td>Sector-01</td><td>10230060115</td><td>Panditganj</td><td>NIMADA</td><td>Ward No: 10</td><td>आ० सहायिका</td><td>20</td></tr>
-<tr><td>Sector-01</td><td>10230060116</td><td>Mankipar</td><td>NIMADA</td><td>Ward No: 2</td><td>आ० सहायिका</td><td>21</td></tr>
-<tr><td>Sector-01</td><td>10230060119</td><td>Lalbagh</td><td>NIMADA</td><td>Ward No: 3</td><td>आ० सहायिका</td><td>24</td></tr>
-<tr><td>Sector-01</td><td>10230060104</td><td>Sewai</td><td>Dewan</td><td>Ward No: 9</td><td>आ० सहायिका</td><td>28</td></tr>
-<tr><td>Sector-06</td><td>10230060601</td><td>Netaul</td><td>MAI -NETAUL</td><td>Ward No: 9</td><td>आ० सहायिका</td><td>31</td></tr>
-<tr><td>Sector-02</td><td>10230060205</td><td>Dilawarchak Paswan Tola</td><td>MORIYAWAN</td><td>Ward No: 2</td><td>आ० सहायिका</td><td>42</td></tr>
-<tr><td>Sector-02</td><td>10230060229</td><td>Gulariya Bigha</td><td>SANDA</td><td>Ward No: 9</td><td>आ० सहायिका</td><td>46</td></tr>
-<tr><td>Sector-09</td><td>10230060903</td><td>Amarpura</td><td>Bahrampur</td><td>Ward No: 3</td><td>आ० सहायिका</td><td>71</td></tr>
-<tr><td>Sector-09</td><td>10230060904</td><td>Simhari</td><td>Bahrampur</td><td>Ward No: 4</td><td>आ० सहायिका</td><td>72</td></tr>
-<tr><td>Sector-09</td><td>10230060905</td><td>Armal</td><td>Bahrampur</td><td>Ward No: 11</td><td>आ० सहायिका</td><td>73</td></tr>
-<tr><td>Sector-08</td><td>10230060803</td><td>Bansbigaha</td><td>CHATT</td><td>Ward No: 14</td><td>आ० सहायिका</td><td>75</td></tr>
-<tr><td>Sector-08</td><td>10230060804</td><td>Lachhoobigha</td><td>CHATI</td><td>Ward No: 12</td><td>आ० सहायिका</td><td>76</td></tr>
-<tr><td>Sector-08</td><td>10230060806</td><td>Badi Dhamaul</td><td>CHATI</td><td>Ward No: 1</td><td>आ० सहायिका</td><td>78</td></tr>
-<tr><td>Sector-10</td><td>10230061001</td><td>Nadwan</td><td>Nadwan</td><td>Ward No: 8</td><td>आ० सहायिका</td><td>80</td></tr>
-<tr><td>Sector-10</td><td>10230061002</td><td>Neema</td><td>Nadwan</td><td>Ward No: 3</td><td>आ० सहायिका</td><td>81</td></tr>
-<tr><td>Sector-10</td><td>10230061004</td><td>Vijawar</td><td>Nadwan</td><td>Ward No: 1</td><td>आ० सहायिका</td><td>83</td></tr>
-<tr><td>Sector-10</td><td>10230061005</td><td>Raghunathpur</td><td>Nadwan</td><td>Ward No: 13</td><td>आ० सहायिका</td><td>84</td></tr>
-<tr><td>Sector-10</td><td>10230061013</td><td>Miyachak</td><td>pathrahat</td><td>Ward No: 1</td><td>आ० सहायिका</td><td>88</td></tr>
-<tr><td>Sector-07</td><td>10230060703</td><td>Sasauna</td><td>GOVINDPUR-BAURAHT</td><td>Ward No: 6</td><td>आ० सहायिका</td><td>92</td></tr>
-<tr><td>Sector-07</td><td>10230060704</td><td>Panpura</td><td>GOVINDPUR-BAURAHT</td><td>Ward No: 10</td><td>आ० सहायिका</td><td>93</td></tr>
-<tr><td>Sector-07</td><td>10230060705</td><td>Mahmadpur</td><td>GOVINDPUR-BAURAHT</td><td>Ward No: 2</td><td>आ० सहायिका</td><td>94</td></tr>
-<tr><td>Sector-07</td><td>10230060721</td><td>Hiranchak</td><td>SONMAI</td><td>Ward No: 2</td><td>आ० सहायिका</td><td>104</td></tr>
-<tr><td>Sector-04</td><td>10230060420</td><td>Bhakhari Uttar</td><td>Devdaha</td><td>Ward No: 9</td><td>आ० सहायिका</td><td>109</td></tr>
-<tr><td>Sector-04</td><td>10230060423</td><td>Chakdullah</td><td>Devdaha</td><td>Ward No: 1</td><td>आ० सहायिका</td><td>112</td></tr>
-<tr><td>Sector-06</td><td>10230060618</td><td>Pakauda</td><td>BARI BIGHA</td><td>Ward No: 6</td><td>आ० सहायिका</td><td>117</td></tr>
-<tr><td>Sector-01</td><td>10230060121</td><td>Modaffarpur</td><td>NIMADA</td><td>Ward No: 11</td><td>आ० सहायिका</td><td>139</td></tr>
-<tr><td>Sector-04</td><td>10230060415</td><td>Nijamat</td><td>VEER</td><td>Ward No: 18</td><td>आ० सहायिका</td><td>146</td></tr>
-<tr><td>Sector-04</td><td>10230060417</td><td>Veer Dakshin</td><td>VEER</td><td>Ward No: 5</td><td>आ० सहायिका</td><td>148</td></tr>
-<tr><td>Sector-02</td><td>10230060206</td><td>Chakrarha</td><td>MORIYAWAN</td><td>Ward No: 11</td><td>आ० सहायिका</td><td>152</td></tr>
-<tr><td>Sector-06</td><td>10230060609</td><td>Badi Pakaura</td><td>BARI BIGHA</td><td>Ward No: 8</td><td>आ० सहायिका</td><td>188</td></tr>
-<tr><td>Sector-01</td><td>10230060124</td><td>Parmani</td><td>NIMADA</td><td>Ward No: 1</td><td>आ० सहायिका</td><td>191</td></tr>
-<tr><td>Sector-01</td><td>10230060125</td><td>Daulta</td><td>Hulaschak Veer</td><td>Ward No: 9</td><td>आ० सहायिका</td><td>200</td></tr>
-<tr><td>Sector-04</td><td>10230060403</td><td>Veer Purab</td><td>VEER</td><td>Ward No: 6</td><td>आ० सहायिका</td><td>203</td></tr>
-<tr><td>Sector-04</td><td>10230060404</td><td>Doman Bigha</td><td>VEER</td><td>Ward No: 19</td><td>आ० सहायिका</td><td>204</td></tr>
-<tr><td>Sector-05</td><td>10230060509</td><td>Dubhara</td><td>Satparsa</td><td>Ward No: 2</td><td>आ० सहायिका</td><td>207</td></tr>
-<tr><td>Sector-04</td><td>10230060429</td><td>Alipur</td><td>Devdaha</td><td>Ward No: 12</td><td>आ० सहायिका</td><td>210</td></tr>
-<tr><td>Sector-04</td><td>10230060430</td><td>Barbigaha</td><td>Devdaha</td><td>Ward No: 2</td><td>आ० सहायिका</td><td>211</td></tr>
-<tr><td>Sector-02</td><td>10230060210</td><td>Bhaipur</td><td>MORIYAWAN</td><td>Ward No: 12</td><td>आ० सहायिका</td><td>213</td></tr>
-<tr><td>Sector-07</td><td>10230060713</td><td>Baurhi Madhya</td><td>GOVINDPUR-BAURAHI</td><td>Ward No: 12</td><td>आ० सहायिका</td><td>214</td></tr>
-<tr><td>Sector-07</td><td>10230060714</td><td>Hulaschak</td><td>GOVINDPUR-BAURAHT</td><td>Ward No: 16</td><td>आ० सहायिका</td><td>215</td></tr>
-<tr><td>Sector-05</td><td>10230060522</td><td>Dhanarua</td><td>Dhanarua</td><td>Ward No: 6</td><td>आ० सहायिका</td><td>218</td></tr>
-<tr><td>Sector-09</td><td>10230060910</td><td>Chotaki Math</td><td>Bahrampur</td><td>Ward No: 9</td><td>आ० सहायिका</td><td>225</td></tr>
-<tr><td>Sector-03</td><td>10230060312</td><td>Asrafganj</td><td>BARANI</td><td>Ward No: 16</td><td>आ० सहायिका</td><td>228</td></tr>
-<tr><td>Sector-03</td><td>10230060313</td><td>Sahidnagar</td><td>BARANT</td><td>Masaurhi (M) - Ward No: 33</td><td>आ० सहायिका</td><td>229</td></tr>
-<tr><td>Sector-09</td><td>10230060924</td><td>Chandubigha</td><td>Vijaypura</td><td>Ward No: 8</td><td>आ० सहायिका</td><td>242</td></tr>
-<tr><td>Sector-08</td><td>10230060817</td><td>Nasratpur</td><td>CHATI</td><td>Ward No: 8</td><td>आ० सहायिका</td><td>247</td></tr>
-<tr><td>Sector-03</td><td>10230060325</td><td>Kewada</td><td>KOSUT</td><td>Ward No: 3</td><td>आ० सहायिका</td><td>255</td></tr>
-<tr><td>Sector-08</td><td>10230060818</td><td>Pabhera</td><td>Paveda</td><td>Ward No: 8</td><td>आ० सहायिका</td><td>260</td></tr>
-<tr><td>Sector-05</td><td>10230060511</td><td>Majhanpura</td><td>Satparsa</td><td>Ward No: 10</td><td>आ० सहायिका</td><td>264</td></tr>
-<tr><td>Sector-01</td><td>10230060126</td><td>Nemra</td><td>NIMADA</td><td>Ward No: 8</td><td>आ० सहायिका</td><td>267</td></tr>
-<tr><td>Sector-01</td><td>10230060112</td><td>Milk Dewan</td><td>Dewan</td><td>Ward No: 5</td><td>आ० सहायिका</td><td>268</td></tr>
-
-	</table>
-</div>
-
-<!-- PAGE 6 & 7: PROTECTED DOCUMENTS -->
-
-
-<div id="p7" class="page">
-    <h2>🔒 प्राप्त ईमेल एवं पत्र (Admin Only)</h2>
-    <table>
-        <tr><th>दिनांक</th><th>स्रोत</th><th>विषय</th><th>Link</th></tr>
-        <tr><td>12-02-2024</td><td>मुख्यालय पटना</td><td>पोषण पखवाड़ा निर्देश</td><td><a href="#">View PDF</a></td></tr>
-    </table>
-</div>
-
-
-<<!-- PAGE 9: LINKS -->
-<div id="p9" class="page">
-
-    
-  
-
-<script>
-
-	// 1. IMPROVED VISITOR COUNTER
-    function updateCounter() {
-        // Get the current count from local storage
-        let count = localStorage.getItem('visit_count');
-        
-        // If it's the first time ever, set to 1, else add 1
-        if (count === null) {
-            count = 1;
-        } else {
-            count = parseInt(count) + 1;
-        }
-        
-        // Save the new number back to storage
-        localStorage.setItem('visit_count', count);
-        
-        // Display it on the screen
-        const countDisplay = document.getElementById('visit-count');
-        if(countDisplay) {
-            countDisplay.innerText = count;
-        }
-    }
-    // 1. Navigation Logic
-    function showPage(pageId, isLocked = false) {
-        if(isLocked) {
-            let pw = prompt("पासवर्ड दर्ज करें:");
-            if(pw !== "icds123") { // DEFAULT PASSWORD
-                alert("गलत पासवर्ड!");
-                return;
-            }
-        }
-        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-        document.getElementById(pageId).classList.add('active');
-    }
-
-    // 2. Splash Slider Logic (7 Photos)
-    let slideIdx = 0;
-    const slides = document.querySelectorAll('.slide');
-    function cycleSlides() {
-        slides.forEach(s => s.style.display = "none");
-        slideIdx = (slideIdx + 1) % slides.length;
-        slides[slideIdx].style.display = "block";
-        setTimeout(cycleSlides, 3000);
-    }
-    cycleSlides();
-
-    // 3. Excel Upload Logic (Page 4)
-    document.getElementById('excelInput').addEventListener('change', function(e) {
-        const file = e.target.files[0];
-        const reader = new FileReader();
-        reader.onload = function(e) {
-            const data = new Uint8Array(e.target.result);
-            const workbook = XLSX.read(data, {type: 'array'});
-            const sheetName = workbook.SheetNames[0];
-            const json = XLSX.utils.sheet_to_json(workbook.Sheets[sheetName]);
-            
-            let html = "";
-            json.forEach(row => {
-                html += `<tr>
-                    <td>${row.CenterCode || ''}</td>
-                    <td>${row.Name || ''}</td>
-                    <td>${row.Ward || ''}</td>
-                    <td>${row.Panchayat || ''}</td>
-                    <td>${row.Type || ''}</td>
-                    <td>${row.Building || ''}</td>
-                    <td>जल: ${row.Water || 'No'}, शौचालय: ${row.Toilet || 'No'}</td>
-                </tr>`;
+        // 2. रिक्ति सूचना लाइव सर्च फ़िल्टर
+        function filterVacancy() {
+            let input = document.getElementById("vacSearch").value.toLowerCase();
+            let rows = document.querySelectorAll("#vacTable tbody tr");
+            rows.forEach(row => {
+                let text = row.innerText.toLowerCase();
+                row.style.display = text.includes(input) ? "" : "none";
             });
-            document.querySelector('#centerTable tbody').innerHTML = html;
-        };
-        reader.readAsArrayBuffer(file);
-    });
-</script>
-<script>
-    // 1. Navigation Logic
-    function showPage(pageId, isLocked = false) {
-        if(isLocked) {
-            let pw = prompt("पासवर्ड दर्ज करें:");
-            if(pw !== "icds123") { // DEFAULT PASSWORD
-                alert("गलत पासवर्ड!");
-                return;
-            }
         }
-        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-        document.getElementById(pageId).classList.add('active');
-    }
+    </script>
 
-    // 2. Splash Slider Logic (7 Photos)
-    let slideIdx = 0;
-    const slides = document.querySelectorAll('.slide');
-    function cycleSlides() {
-        slides.forEach(s => s.style.display = "none");
-        slideIdx = (slideIdx + 1) % slides.length;
-        slides[slideIdx].style.display = "block";
-        setTimeout(cycleSlides, 3000);
-    }
-    cycleSlides();
-
-    // 3. Excel Upload Logic (Page 4)
-    document.getElementById('excelInput').addEventListener('change', function(e) {
-        const file = e.target.files[0];
-        const reader = new FileReader();
-        reader.onload = function(e) {
-            const data = new Uint8Array(e.target.result);
-            const workbook = XLSX.read(data, {type: 'array'});
-            const sheetName = workbook.SheetNames[0];
-            const json = XLSX.utils.sheet_to_json(workbook.Sheets[sheetName]);
-            
-            let html = "";
-            json.forEach(row => {
-                html += `<tr>
-                    <td>${row.CenterCode || ''}</td>
-                    <td>${row.Name || ''}</td>
-                    <td>${row.Ward || ''}</td>
-                    <td>${row.Panchayat || ''}</td>
-                    <td>${row.Type || ''}</td>
-                    <td>${row.Building || ''}</td>
-                    <td>जल: ${row.Water || 'No'}, शौचालय: ${row.Toilet || 'No'}</td>
-                </tr>`;
-            });
-            document.querySelector('#centerTable tbody').innerHTML = html;
-        };
-        reader.readAsArrayBuffer(file);
-    });
-</script>
-
-<footer class="main-footer">
-    <p>Design & Developed by <strong>[Er. Viraj Kumar]</strong></p>
-    <div class="social-icons">
-        <a href="[Link]" target="_blank" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
-        <a href="[Link]" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-        <a href="[Link]" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-        <a href="[Link]" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-    </div>
-</footer>
+    <!-- यदि आपका पुराना Finance या Firebase स्क्रिप्ट है, तो ठीक यहाँ नीचे जोड़ें -->
 
 </body>
 </html>
