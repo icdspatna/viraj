@@ -3,44 +3,101 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>आंगनवाड़ी पोषाहार मास्टर ऐप - Rudra Tech Pvt Ltd</title>
+    <title>ICDS DHANARUA - पोषाहार एवं BTC-64 वाउचर सिस्टम</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', 'Nirmala UI', 'Mangal', Arial, sans-serif; }
-        body { background-color: #eef2f6; color: #2c3e50; padding-bottom: 30px; }
+        body { background-color: #f1f5f9; color: #1e293b; line-height: 1.5; }
 
-        /* मोबाइल फ्रेंडली टॉप ऐप बार */
-        .app-header { background: linear-gradient(135deg, #003366, #0059b3); color: #fff; padding: 14px 15px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
-        .app-header h1 { font-size: 18px; font-weight: 700; margin-bottom: 3px; }
-        .app-header p { font-size: 11px; color: #f1c40f; font-weight: 600; letter-spacing: 0.5px; }
+        /* 1. प्रीमियम टॉप हेडर (index.html जैसा एकसमान डिज़ाइन) */
+        .hero-header {
+            background: linear-gradient(135deg, #064e3b 0%, #047857 55%, #065f46 100%);
+            color: #ffffff;
+            padding: 14px 18px;
+            border-bottom: 4px solid #f59e0b;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        }
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            text-align: center;
+        }
+        .logo-circle {
+            width: 60px;
+            height: 60px;
+            background: #ffffff;
+            border-radius: 50%;
+            padding: 4px;
+            border: 3px solid #f59e0b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .logo-circle img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; }
+        .header-titles h1 { font-size: clamp(18px, 2.8vw, 25px); font-weight: 800; color: #fef08a; }
+        .header-titles p { font-size: clamp(13px, 1.9vw, 17px); font-weight: 600; color: #ffffff; }
 
-        /* नेविगेशन टैब्स (सर्विस चुनने के लिए) */
-        .nav-tabs { display: flex; justify-content: center; gap: 8px; background: #fff; padding: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); position: sticky; top: 0; z-index: 100; flex-wrap: wrap; }
-        .tab-btn { flex: 1; min-width: 105px; max-width: 240px; padding: 10px 8px; border: 1.5px solid #d0d7de; background: #f8fafc; color: #334155; font-size: 13px; font-weight: 700; border-radius: 8px; cursor: pointer; transition: all 0.2s; text-align: center; }
-        .tab-btn.active { background: #004a99; color: #fff; border-color: #004a99; box-shadow: 0 3px 8px rgba(0,74,153,0.3); }
+        /* 2. नेविगेशन और सर्विस टैब्स */
+        .nav-tabs {
+            background: #ffffff;
+            padding: 10px 12px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            border-bottom: 1px solid #cbd5e1;
+        }
+        .nav-item, .tab-btn {
+            text-decoration: none;
+            padding: 9px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #334155;
+            background: #f8fafc;
+            border: 1.5px solid #cbd5e1;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .tab-btn.active { background: #047857; color: #ffffff; border-color: #047857; box-shadow: 0 3px 8px rgba(4,120,87,0.3); }
+        .btn-home { background: #e0f2fe; color: #0369a1; border-color: #7dd3fc; }
+        .btn-home:hover { background: #0284c7; color: #fff; }
+        .btn-back { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+        .btn-back:hover { background: #dc2626; color: #fff; }
 
-        .main-container { max-width: 950px; margin: 18px auto; padding: 0 12px; }
-        .service-section { display: none; animation: fadeIn 0.3s ease; }
+        /* 3. मुख्य कंटेनर व कैलकुलेटर कार्ड्स */
+        .main-container { max-width: 960px; margin: 20px auto; padding: 0 12px; }
+        .service-section { display: none; animation: fadeIn 0.25s ease; }
         .service-section.active { display: block; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* कार्ड और इनपुट ग्रिड */
-        .card { background: #fff; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); padding: 18px; border-top: 5px solid #004a99; }
-        .card-gold { border-top-color: #f1c40f; }
-        .card-dark { border-top-color: #2c3e50; }
-        .sec-title { font-size: 17px; font-weight: 700; margin-bottom: 14px; color: #004a99; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; }
+        .card { background: #ffffff; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); padding: 18px; border-top: 5px solid #047857; }
+        .card-gold { border-top-color: #f59e0b; }
+        .card-dark { border-top-color: #1e293b; }
+        .sec-title { font-size: 17px; font-weight: 800; margin-bottom: 14px; color: #064e3b; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; }
 
-        .input-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; background: #f1f7fd; padding: 14px; border-radius: 8px; border: 1px solid #d6e6f5; margin-bottom: 16px; }
-        .bg-gold { background: #fdfbf2; border-color: #f7e9b7; }
-        .bg-dark { background: #2c3e50; color: #fff; border-color: #1a252f; }
+        .input-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; background: #f0fdf4; padding: 14px; border-radius: 8px; border: 1px solid #bbf7d0; margin-bottom: 16px; }
+        .bg-gold { background: #fffbeb; border-color: #fde68a; }
+        .bg-dark { background: #1e293b; color: #fff; border-color: #0f172a; }
 
         .field { display: flex; flex-direction: column; }
         .field label { font-size: 12.5px; font-weight: 700; margin-bottom: 5px; }
         .field input, .field select { width: 100%; padding: 9px 10px; font-size: 14px; font-weight: 600; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; color: #0f172a; }
 
-        /* रिस्पॉन्सिव टेबल */
-        .table-box { width: 100%; overflow-x: auto; border-radius: 6px; border: 1px solid #e2e8f0; }
+        .table-box { width: 100%; overflow-x: auto; border-radius: 8px; border: 1px solid #e2e8f0; }
         .data-table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 480px; }
-        .data-table th { background: #004a99; color: #fff; padding: 10px 8px; text-align: center; font-weight: 600; }
+        .data-table th { background: #047857; color: #fff; padding: 10px 8px; text-align: center; font-weight: 600; }
         .data-table th.left, .data-table td.left { text-align: left; padding-left: 10px; }
         .data-table td { padding: 9px 8px; border-bottom: 1px solid #e2e8f0; text-align: center; }
         .data-table tr:nth-child(even) { background: #f8fafc; }
@@ -48,7 +105,7 @@
         .total-bar { background: #fef3c7 !important; font-weight: 700; font-size: 15px; }
         .total-val { color: #b45309; font-size: 16px; }
 
-        /* BTC-64 वाउचर स्टाइल */
+        /* 4. BTC-64 वाउचर स्टाइल */
         .voucher-wrapper { overflow-x: auto; margin-top: 12px; }
         .voucher-paper { background: #fff; padding: 15px 18px; border: 1.5px solid #000; color: #000; min-width: 760px; }
         .v-header { text-align: center; font-weight: bold; line-height: 1.35; margin-bottom: 5px; }
@@ -69,8 +126,19 @@
         .v-officers { display: flex; justify-content: space-between; margin-top: 24px; font-size: 11.5px; font-weight: bold; }
         .v-note { margin-top: 8px; font-size: 9.5px; line-height: 1.3; text-align: justify; }
         .company-footer { text-align: right; font-size: 10px; font-weight: bold; margin-top: 6px; border-top: 1px dashed #666; padding-top: 4px; }
-
         .print-btn { width: 100%; max-width: 320px; background: #16a34a; color: #fff; border: none; padding: 12px; font-size: 15px; font-weight: 700; border-radius: 8px; cursor: pointer; margin-top: 15px; }
+
+        /* 5. प्रीमियम डार्क फूटर */
+        .pro-footer {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            padding: 22px 15px 15px 15px;
+            margin-top: 35px;
+            border-top: 4px solid #f59e0b;
+            text-align: center;
+            font-size: 13px;
+        }
+        .pro-footer p { margin-bottom: 5px; color: #cbd5e1; }
 
         /* प्रिंट मोड: केवल वाउचर ही PDF में दिखेगा */
         @media print {
@@ -82,33 +150,66 @@
             .voucher-wrapper { overflow: visible; margin: 0; }
             .voucher-paper { border: none; padding: 0; min-width: 100%; width: 100%; }
         }
+/* फिक्स्ड प्रीमियम डार्क फूटर स्टाइल */
+.pro-footer {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #e2e8f0;
+    padding: 25px 15px 15px 15px;
+    margin-top: 35px;
+    border-top: 4px solid #f59e0b;
+}
+.footer-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #334155;
+    text-align: left;
+}
+.footer-col h4 { color: #f59e0b; font-size: 15px; margin-bottom: 8px; }
+.footer-col p, .footer-col a { font-size: 13px; color: #cbd5e1; text-decoration: none; display: block; margin-bottom: 5px; }
+.footer-col a:hover { color: #fef08a; }
+.footer-bottom { text-align: center; padding-top: 14px; font-size: 13px; color: #94a3b8; }
+.visitor-pill {
+    display: inline-block;
+    background: #020617;
+    border: 1px solid #38bdf8;
+    color: #38bdf8;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
     </style>
 </head>
+
 <body>
-    <div class="app-header no-print">
-        <h1>ICDS DHANRUA (PATNA) </h1>
-       
-    </div>
 
-    <div class="nav-tabs no-print">
-         <button class="tab-btn" onclick="window.location.href='index.html'">
-    🏠 HOME
-</button>
 
-        <button class="tab-btn active" onclick="openService('sec-daily', this)">
-            📅 दैनिक राशन व व्यय
-        </button>
-        <button class="tab-btn" onclick="openService('sec-thr', this)">
-            🍱 THR राशन गणना
-        </button>
-        <button class="tab-btn" onclick="openService('sec-voucher', this)">
-            🧾 BTC-64 वाउचर PDF
-        </button>
-      <button class="tab-btn" onclick="if(history.length > 1) { history.back(); } else { window.location.href='index.html'; }">
-    ⬅️ back
-</button>
+    <!-- 1. आकर्षक टॉप हेडर -->
+    <header class="hero-header no-print">
+        <div class="header-inner">
+            <div class="logo-circle">
+                <img src="logo.png" alt="ICDS Logo" onerror="this.style.display='none'">
+            </div>
+            <div class="header-titles">
+                <h1>ICDS DHANARUA (PATNA)</h1>
+                <p>बाल विकास परियोजना कार्यालय, धनरूआ (पटना)</p>
+            </div>
+        </div>
+    </header>
 
-    </div>
+    <!-- 2. नेविगेशन बार (HOME, तीनों कैलकुलेटर और स्मार्ट BACK बटन) -->
+    <nav class="nav-tabs no-print">
+        <a href="index.html" class="nav-item btn-home">🏠 होम पेज</a>
+        <button class="tab-btn active" onclick="openService('sec-daily', this)">📅 दैनिक राशन व व्यय</button>
+        <button class="tab-btn" onclick="openService('sec-thr', this)">🍱 THR राशन गणना</button>
+        <button class="tab-btn" onclick="openService('sec-voucher', this)">🧾 BTC-64 वाउचर PDF</button>
+        <button class="nav-item btn-back" onclick="if(history.length > 1) { history.back(); } else { window.location.href='index.html'; }">⬅️ Back</button>
+    </nav>
 
     <div class="main-container">
         <!-- सर्विस 1: दैनिक नाश्ता एवं भोजन -->
@@ -598,5 +699,48 @@
         calculateVoucher();
     });
 </script>
+<footer class="pro-footer no-print">
+    <div class="footer-grid">
+        <div class="footer-col">
+            <h4>🏛️ कार्यालय संपर्क</h4>
+            <p>बाल विकास परियोजना कार्यालय, धनरूआ</p>
+            <p>पता: प्रखंड कार्यालय परिसर, धनरूआ, पटना (बिहार)</p>
+            <p>📞 संपर्क: 7870590106</p>
+            <p>✉️ ईमेल: icdsdhanrua@gmail.com</p>
+        </div>
+        <div class="footer-col">
+            <h4>🔗 त्वरित सरकारी पोर्टल</h4>
+            <a href="https://poshantracker.in" target="_blank">• Poshan Tracker</a>
+            <a href="https://wcd.gov.in" target="_blank">• PMMVY पोर्टल</a>
+            <a href="https://bihar.gov.in" target="_blank">• मुख्यमंत्री कन्या उत्थान (MKUY)</a>
+            <a href="index.html">• मुख्य होम पेज (ICDS Dhanarua)</a>
+        </div>
+        <div class="footer-col">
+            <h4>👥 परियोजना नेतृत्व</h4>
+            <p>• <b>Zeenat Kausar</b> (CDPO Dhanarua)</p>
+            <p>• <b>Er. Viraj Kumar</b> (Executive Assistant)</p>
+            <p>• महिला पर्यवेक्षिका एवं प्रखंड समन्वयक टीम</p>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <div class="visitor-pill">👁️ साइट विज़िटर संख्या: <span id="visitorCounter">1524</span></div>
+        <p>Design & Developed © By <b>Er. Viraj Kumar</b> | Powered by <b>RUDRA TECH PVT LTD</b></p>
+    </div>
+</footer>
+
+<script>
+    // लाइव विज़िटर काउंटर अपडेट
+    (function() {
+        let base = 1523;
+        let count = localStorage.getItem("dhanarua_visit_count");
+        count = count ? parseInt(count) + 1 : 1;
+        localStorage.setItem("dhanarua_visit_count", count);
+        const counterEl = document.getElementById("visitorCounter");
+        if (counterEl) counterEl.innerText = base + count;
+    })();
+</script>
+
+
 </body>
 </html>
