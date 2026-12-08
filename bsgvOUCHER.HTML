@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICDS DHANARUA - पोषाहार एवं BTC-64 वाउचर सिस्टम</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', 'Nirmala UI', 'Mangal', Arial, sans-serif; }
+        body { background-color: #f1f5f9; color: #1e293b; line-height: 1.5; }
+
+        /* 1. प्रीमियम टॉप हेडर (index.html जैसा एकसमान डिज़ाइन) */
+        .hero-header {
+            background: linear-gradient(135deg, #064e3b 0%, #047857 55%, #065f46 100%);
+            color: #ffffff;
+            padding: 14px 18px;
+            border-bottom: 4px solid #f59e0b;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        }
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            text-align: center;
+        }
+        .logo-circle {
+            width: 60px;
+            height: 60px;
+            background: #ffffff;
+            border-radius: 50%;
+            padding: 4px;
+            border: 3px solid #f59e0b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .logo-circle img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; }
+        .header-titles h1 { font-size: clamp(18px, 2.8vw, 25px); font-weight: 800; color: #fef08a; }
+        .header-titles p { font-size: clamp(13px, 1.9vw, 17px); font-weight: 600; color: #ffffff; }
+
+        /* 2. नेविगेशन और सर्विस टैब्स */
+        .nav-tabs {
+            background: #ffffff;
+            padding: 10px 12px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            border-bottom: 1px solid #cbd5e1;
+        }
+        .nav-item, .tab-btn {
+            text-decoration: none;
+            padding: 9px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #334155;
+            background: #f8fafc;
+            border: 1.5px solid #cbd5e1;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .tab-btn.active { background: #047857; color: #ffffff; border-color: #047857; box-shadow: 0 3px 8px rgba(4,120,87,0.3); }
+        .btn-home { background: #e0f2fe; color: #0369a1; border-color: #7dd3fc; }
+        .btn-home:hover { background: #0284c7; color: #fff; }
+        .btn-back { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+        .btn-back:hover { background: #dc2626; color: #fff; }
+
+        /* 3. मुख्य कंटेनर व कैलकुलेटर कार्ड्स */
+        .main-container { max-width: 960px; margin: 20px auto; padding: 0 12px; }
+        .service-section { display: none; animation: fadeIn 0.25s ease; }
+        .service-section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+        .card { background: #ffffff; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); padding: 18px; border-top: 5px solid #047857; }
+        .card-gold { border-top-color: #f59e0b; }
+        .card-dark { border-top-color: #1e293b; }
+        .sec-title { font-size: 17px; font-weight: 800; margin-bottom: 14px; color: #064e3b; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; }
+
+        .input-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; background: #f0fdf4; padding: 14px; border-radius: 8px; border: 1px solid #bbf7d0; margin-bottom: 16px; }
+        .bg-gold { background: #fffbeb; border-color: #fde68a; }
+        .bg-dark { background: #1e293b; color: #fff; border-color: #0f172a; }
+
+        .field { display: flex; flex-direction: column; }
+        .field label { font-size: 12.5px; font-weight: 700; margin-bottom: 5px; }
+        .field input, .field select { width: 100%; padding: 9px 10px; font-size: 14px; font-weight: 600; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; color: #0f172a; }
+
+        .table-box { width: 100%; overflow-x: auto; border-radius: 8px; border: 1px solid #e2e8f0; }
+        .data-table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 480px; }
+        .data-table th { background: #047857; color: #fff; padding: 10px 8px; text-align: center; font-weight: 600; }
+        .data-table th.left, .data-table td.left { text-align: left; padding-left: 10px; }
+        .data-table td { padding: 9px 8px; border-bottom: 1px solid #e2e8f0; text-align: center; }
+        .data-table tr:nth-child(even) { background: #f8fafc; }
+        .green-bold { color: #15803d; font-weight: 700; }
+        .total-bar { background: #fef3c7 !important; font-weight: 700; font-size: 15px; }
+        .total-val { color: #b45309; font-size: 16px; }
+
+        /* 4. BTC-64 वाउचर स्टाइल */
+        .voucher-wrapper { overflow-x: auto; margin-top: 12px; }
+        .voucher-paper { background: #fff; padding: 15px 18px; border: 1.5px solid #000; color: #000; min-width: 760px; }
+        .v-header { text-align: center; font-weight: bold; line-height: 1.35; margin-bottom: 5px; }
+        .v-title-top { font-size: 15px; border-bottom: 1.5px solid #000; display: inline-block; padding: 0 15px; }
+        .v-main-head { font-size: 14px; border-top: 1.5px solid #000; border-bottom: 1.5px solid #000; padding: 2px 0; margin-top: 3px; background: #f2f2f2; }
+        .v-ben-table { width: 100%; border-collapse: collapse; margin-bottom: 6px; font-size: 11px; font-weight: bold; text-align: center; }
+        .v-ben-table td { border: 1.5px solid #000; padding: 3px 4px; }
+        .v-details { font-size: 11.5px; line-height: 1.6; margin-bottom: 6px; font-weight: bold; }
+        .v-flex { display: flex; justify-content: space-between; }
+        .edit-line { border-bottom: 1px dotted #000; display: inline-block; min-width: 110px; padding: 0 4px; outline: none; }
+        .v-items-table { width: 100%; border-collapse: collapse; font-size: 11px; text-align: center; }
+        .v-items-table th, .v-items-table td { border: 1px solid #000; padding: 2.5px 4px; }
+        .v-items-table th { background: #f2f2f2; font-weight: bold; }
+        .yellow-cell { background-color: #ffff00 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .v-sig-1 { display: flex; justify-content: space-between; margin-top: 26px; font-size: 11px; font-weight: bold; }
+        .v-sig-2 { display: flex; justify-content: space-between; margin-top: 20px; font-size: 11px; font-weight: bold; }
+        .v-cert { margin-top: 8px; font-size: 10.5px; line-height: 1.38; }
+        .v-officers { display: flex; justify-content: space-between; margin-top: 24px; font-size: 11.5px; font-weight: bold; }
+        .v-note { margin-top: 8px; font-size: 9.5px; line-height: 1.3; text-align: justify; }
+        .company-footer { text-align: right; font-size: 10px; font-weight: bold; margin-top: 6px; border-top: 1px dashed #666; padding-top: 4px; }
+        .print-btn { width: 100%; max-width: 320px; background: #16a34a; color: #fff; border: none; padding: 12px; font-size: 15px; font-weight: 700; border-radius: 8px; cursor: pointer; margin-top: 15px; }
+
+        /* 5. प्रीमियम डार्क फूटर */
+        .pro-footer {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            padding: 22px 15px 15px 15px;
+            margin-top: 35px;
+            border-top: 4px solid #f59e0b;
+            text-align: center;
+            font-size: 13px;
+        }
+        .pro-footer p { margin-bottom: 5px; color: #cbd5e1; }
+
+        /* प्रिंट मोड: केवल वाउचर ही PDF में दिखेगा */
+        @media print {
+            @page { size: A4 portrait; margin: 8mm; }
+            body { background: #fff; padding: 0; }
+            .no-print { display: none !important; }
+            .main-container { max-width: 100%; margin: 0; padding: 0; }
+            .card { box-shadow: none; border: none; padding: 0; }
+            .voucher-wrapper { overflow: visible; margin: 0; }
+            .voucher-paper { border: none; padding: 0; min-width: 100%; width: 100%; }
+        }
+/* फिक्स्ड प्रीमियम डार्क फूटर स्टाइल */
+.pro-footer {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #e2e8f0;
+    padding: 25px 15px 15px 15px;
+    margin-top: 35px;
+    border-top: 4px solid #f59e0b;
+}
+.footer-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #334155;
+    text-align: left;
+}
+.footer-col h4 { color: #f59e0b; font-size: 15px; margin-bottom: 8px; }
+.footer-col p, .footer-col a { font-size: 13px; color: #cbd5e1; text-decoration: none; display: block; margin-bottom: 5px; }
+.footer-col a:hover { color: #fef08a; }
+.footer-bottom { text-align: center; padding-top: 14px; font-size: 13px; color: #94a3b8; }
+.visitor-pill {
+    display: inline-block;
+    background: #020617;
+    border: 1px solid #38bdf8;
+    color: #38bdf8;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+    </style>
+</head>
+
+<body>
+
+
+    <!-- 1. आकर्षक टॉप हेडर -->
+    <header class="hero-header no-print">
+        <div class="header-inner">
+            <div class="logo-circle">
+                <img src="logo.png" alt="ICDS Logo" onerror="this.style.display='none'">
+            </div>
+            <div class="header-titles">
+                <h1>ICDS DHANARUA (PATNA)</h1>
+                <p>बाल विकास परियोजना कार्यालय, धनरूआ (पटना)</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. नेविगेशन बार (HOME, तीनों कैलकुलेटर और स्मार्ट BACK बटन) -->
+    <nav class="nav-tabs no-print">
+        <a href="index.html" class="nav-item btn-home">🏠 होम पेज</a>
+        <button class="tab-btn active" onclick="openService('sec-daily', this)">📅 दैनिक राशन व व्यय</button>
+        <button class="tab-btn" onclick="openService('sec-thr', this)">🍱 THR राशन गणना</button>
+        <button class="tab-btn" onclick="openService('sec-voucher', this)">🧾 BTC-64 वाउचर PDF</button>
+        <button class="nav-item btn-back" onclick="if(history.length > 1) { history.back(); } else { window.location.href='index.html'; }">⬅️ Back</button>
+    </nav>
+
+    <div class="main-container">
+        <!-- सर्विस 1: दैनिक नाश्ता एवं भोजन -->
+        <div id="sec-daily" class="service-section active">
+            <div class="card">
+                <div class="sec-title">📊 दैनिक नाश्ता एवं भोजन व्यय (Excel मेन्यू)</div>
+                <div class="input-grid">
+                    <div class="field">
+                        <label>1. दिन चुनें:</label>
+                        <select id="selectDay" onchange="calculateDayExpense()">
+                            <option value="Monday">सोमवार (Monday)</option>
+                            <option value="Tuesday">मंगलवार (Tuesday)</option>
+                            <option value="Wednesday">बुधवार (Wednesday)</option>
+                            <option value="Thursday">गुरुवार (Thursday)</option>
+                            <option value="Friday">शुक्रवार (Friday)</option>
+                            <option value="Saturday">शनिवार (Saturday)</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>2. भोजन प्रकार:</label>
+                        <select id="selectMeal" onchange="calculateDayExpense()">
+                            <option value="both">नाश्ता + भोजन</option>
+                            <option value="nasta">केवल नाश्ता</option>
+                            <option value="lunch">केवल भोजन</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>3. बच्चों की संख्या:</label>
+                        <input type="number" id="childNum" value="30" min="0" 
+                               oninput="calculateDayExpense()">
+                    </div>
+                </div>
+
+                <div class="table-box">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>क्र.</th>
+                                <th class="left">सामग्री</th>
+                                <th>प्रकार</th>
+                                <th>प्रति बच्चा</th>
+                                <th>कुल मात्रा</th>
+                                <th>दर</th>
+                                <th>राशि</th>
+                            </tr>
+                        </thead>
+                        <tbody id="expenseTableBody"></tbody>
+                        <tfoot>
+                            <tr class="total-bar">
+                                <td colspan="6" style="text-align: right;">कुल खर्च:</td>
+                                <td class="total-val" id="dayTotalAmount">₹ 0.00</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- सर्विस 2: THR गणना -->
+        <div id="sec-thr" class="service-section">
+            <div class="card card-gold">
+                <div class="sec-title" style="color: #b45309;">🍱 THR मासिक गणना</div>
+                <div class="input-grid bg-gold">
+                    <div class="field">
+                        <label>लाभार्थी का प्रकार:</label>
+                        <select id="thrCategory" onchange="calculateTHR()">
+                            <option value="pregnant">गर्भवती एवं धात्री</option>
+                            <option value="normal">6 माह-3 वर्ष (सामान्य)</option>
+                            <option value="severe">6 माह-3 वर्ष (अतिकुपोषित)</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>लाभार्थी संख्या:</label>
+                        <input type="number" id="beneficiaryCount" value="1" min="0" 
+                               oninput="calculateTHR()">
+                    </div>
+                </div>
+
+                <div class="table-box">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th class="left">सामग्री</th>
+                                <th>कुल मात्रा (Kg)</th>
+                                <th>कुल राशि (₹)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="thrTableBody"></tbody>
+                        <tfoot>
+                            <tr class="total-bar">
+                                <td colspan="2" style="text-align: right;">कुल योग:</td>
+                                <td class="total-val" id="thrGrandTotal">₹ 0.00</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <!-- सर्विस 3: BTC-64 वाउचर जनरेटर -->
+        <div id="sec-voucher" class="service-section">
+            <div class="card card-dark">
+                <div class="no-print">
+                    <div class="sec-title" style="color: #1e293b;">
+                        🧾 बी०टी०सी० फार्म सं० - 64 वाउचर
+                    </div>
+                    <div class="input-grid bg-dark">
+                        <div class="field">
+                            <label>स्कूल पूर्व:</label>
+                            <input type="number" id="in_sp" value="40" min="0" 
+                                   oninput="calculateVoucher()">
+                        </div>
+                        <div class="field">
+                            <label>गर्भवती/धात्री:</label>
+                            <input type="number" id="in_pw" value="16" min="0" 
+                                   oninput="calculateVoucher()">
+                        </div>
+                        <div class="field">
+                            <label>सामान्य बच्चे:</label>
+                            <input type="number" id="in_norm" value="39" min="0" 
+                                   oninput="calculateVoucher()">
+                        </div>
+                        <div class="field">
+                            <label>अतिकुपोषित:</label>
+                            <input type="number" id="in_sam" value="1" min="0" 
+                                   oninput="calculateVoucher()">
+                        </div>
+                        <div class="field">
+                            <label>परिवहन (₹):</label>
+                            <input type="number" id="in_trans" value="262.64" 
+                                   step="0.01" oninput="calculateVoucher()">
+                        </div>
+                        <div class="field">
+                            <label>ईंधन/GAS (₹):</label>
+                            <input type="number" id="in_gas" value="1040" 
+                                   step="1" oninput="calculateVoucher()">
+                        </div>
+                        <div class="field">
+                            <label>अंडा दर (₹):</label>
+                            <input type="number" id="in_egg_rate" value="0" 
+                                   step="0.25" oninput="calculateVoucher()">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="voucher-wrapper">
+                    <div class="voucher-paper">
+                        <div class="v-header">
+                            <div class="v-title-top">Bihar Treasury Code -2011</div>
+                            <div style="font-size: 13px;">बी०टी०सी० फारम सं० -64 | नियम -129</div>
+                            <div class="v-main-head">खरीद - सह - भुगतान प्रमाणपत्र</div>
+                        </div>
+
+                        <table class="v-ben-table">
+                            <tr>
+                                <td>कुल लाभार्थी</td><td id="disp_total_ben">96</td>
+                                <td>स्कूल पूर्व</td><td id="disp_sp">40</td>
+                                <td>गर्भवती/धात्री</td><td id="disp_pw">16</td>
+                                <td>सामान्य</td><td id="disp_norm">39</td>
+                                <td>अतिकुपोषित</td><td id="disp_sam">1</td>
+                            </tr>
+                        </table>
+
+                        <div class="v-details">
+                            <div class="v-flex">
+                                <div>भाउचर नं० <span class="edit-line" contenteditable="true"></span></div>
+                                <div>दिनांक - <span class="edit-line" contenteditable="true"></span></div>
+                            </div>
+                            <div class="v-flex">
+                                <div>सेविका का नाम - <span class="edit-line" contenteditable="true"></span></div>
+                                <div>केन्द्र संख्या <span class="edit-line" contenteditable="true"></span></div>
+                            </div>
+                            <div>
+                                प्रमाणित किया जाता है कि सर्वश्री 
+                                <span class="edit-line" contenteditable="true" style="width: 65%;"></span>
+                            </div>
+                            <div>
+                                से निम्नांकित सामानों की खरीद की गई एवं विक्रेता श्री/श्रीमती 
+                                <span class="edit-line" contenteditable="true" style="width: 40%;"></span> 
+                                को भुगतान किया गया।
+                            </div>
+                        </div>
+
+                        <table class="v-items-table">
+                            <thead>
+                                <tr>
+                                    <th rowspan="2">क्र.</th>
+                                    <th rowspan="2">वस्तु / सेवा का नाम</th>
+                                    <th colspan="3">मात्र (KG में )</th>
+                                    <th rowspan="2">दर</th>
+                                    <th rowspan="2">कुल राशि</th>
+                                    <th rowspan="2">हस्ताक्षर व मोहर</th>
+                                </tr>
+                                <tr><th>स्कूल पूर्व</th><th>THR</th><th>कुल</th></tr>
+                            </thead>
+                            <tbody id="voucher_tbody"></tbody>
+                            <tfoot>
+                                <tr style="font-weight: bold;">
+                                    <td>राजस्व<br>टिकट</td>
+                                    <td colspan="4" id="amount_in_words">मो० कुल राशि शून्य रुपया मात्र |</td>
+                                    <td>₹</td>
+                                    <td id="grand_total_amt">0.00</td>
+                                    <td></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+
+                        <div class="v-sig-1">
+                            <div>भुगतान प्राप्तकर्ता (विक्रेता)</div>
+                            <div>वस्तु प्राप्तकर्ता (क्रेता)</div>
+                        </div>
+                        <div class="v-sig-2">
+                            <div>अध्यक्ष का हस्ताक्षर</div>
+                            <div>सदस्य 1</div>
+                            <div>सदस्य 2</div>
+                        </div>
+                        <div style="margin-top: 8px; font-size: 11px; font-weight: bold;">
+                            सांख्यिकी सहायक/महिला पर्यवेक्षिका द्वारा सत्यापित -
+                        </div>
+                        <div class="v-cert">
+                            <p style="font-weight: bold;">प्रमाणित किया जाता है कि -</p>
+                            <p>1. ग्रामीण क्षेत्र में खुदरा विक्रेता से खरीद के कारण भाउचर प्राप्त नहीं हुआ।</p>
+                            <p>2. छोटा विक्रेता होने के कारण कैशमेमो संधारित नहीं किया गया है।</p>
+                            <p>3. पोषाहार कार्यक्रम हेतु खरीद अत्यावश्यक है, अतः हस्तलिखित भाउचर तैयार किया गया।</p>
+                            <p>4. भंडार पंजी के पृष्ठ सं० <span class="edit-line" contenteditable="true" style="min-width:45px;"></span> 
+                               क्रमांक <span class="edit-line" contenteditable="true" style="min-width:45px;"></span> पर दर्ज किया गया।</p>
+                        </div>
+                        <div class="v-officers">
+                            <div>वरीय पदाधिकारी का हस्ताक्षर</div>
+                            <div>निकासी एवं व्ययन पदाधिकारी</div>
+                        </div>
+                        <div class="v-note">
+                            (नोट:- किराना, सब्जी, ईंधन, परिवहन, अंडा, नाश्ता का अलग-अलग भाउचर तैयार किया जायेगा। 5000/- या अधिक पर राजस्व टिकट चिपकाया जाय।)
+                        </div>
+                        <div class="company-footer">Generated & Powered by: RUDRA TECH PVT LTD</div>
+                    </div>
+                </div>
+
+                <div class="no-print" style="text-align: center;">
+                    <button class="print-btn" onclick="window.print()">🖨️ वाउचर PDF प्रिंट करें</button>
+                </div>
+            </div>
+        </div>
+    </div>
+<script>
+    function openService(sectionId, btnElement) {
+        document.querySelectorAll('.service-section').forEach(sec => {
+            sec.classList.remove('active');
+        });
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.classList.remove('active');
+        });
+        document.getElementById(sectionId).classList.add('active');
+        btnElement.classList.add('active');
+    }
+
+    const excelDailyData = {
+        "Monday": [
+            { name: "चावल", qty: 70, unit: "gm", rate: 26, type: "lunch" },
+            { name: "चना (नाश्ता)", qty: 20, unit: "gm", rate: 70, type: "nasta" },
+            { name: "हरी सब्जी", qty: 25, unit: "gm", rate: 20, type: "lunch" },
+            { name: "तेल", qty: 5, unit: "gm", rate: 110, type: "lunch" },
+            { name: "चना (सब्जी)", qty: 20, unit: "gm", rate: 70, type: "lunch" },
+            { name: "मूँगफली", qty: 15, unit: "gm", rate: 100, type: "nasta" }
+        ],
+        "Tuesday": [
+            { name: "आलू", qty: 60, unit: "gm", rate: 7, type: "lunch" },
+            { name: "चना", qty: 25, unit: "gm", rate: 70, type: "nasta" },
+            { name: "चावल", qty: 70, unit: "gm", rate: 26, type: "lunch" },
+            { name: "फल", qty: 1, unit: "नग", rate: 1, type: "nasta" }
+        ],
+        "Wednesday": [
+            { name: "चावल", qty: 60, unit: "gm", rate: 26, type: "lunch" },
+            { name: "सोयाबीन सब्जी", qty: 20, unit: "gm", rate: 90, type: "lunch" },
+            { name: "प्याज टमाटर", qty: 25, unit: "gm", rate: 20, type: "lunch" },
+            { name: "तेल", qty: 5, unit: "gm", rate: 110, type: "lunch" },
+            { name: "चना", qty: 25, unit: "gm", rate: 70, type: "nasta" },
+            { name: "गुड़", qty: 20, unit: "gm", rate: 45, type: "nasta" },
+            { name: "अंडा", qty: 1, unit: "नग", rate: 6, type: "lunch" }
+        ],
+        "Thursday": [
+            { name: "चावल", qty: 60, unit: "gm", rate: 26, type: "lunch" },
+            { name: "गुड़", qty: 30, unit: "gm", rate: 45, type: "nasta" },
+            { name: "मूँगफली", qty: 15, unit: "gm", rate: 100, type: "nasta" },
+            { name: "फल", qty: 1, unit: "नग", rate: 1, type: "nasta" }
+        ],
+        "Friday": [
+            { name: "चावल", qty: 70, unit: "gm", rate: 26, type: "lunch" },
+            { name: "दाल", qty: 25, unit: "gm", rate: 69, type: "lunch" },
+            { name: "कद्दू", qty: 100, unit: "gm", rate: 20, type: "lunch" },
+            { name: "तेल", qty: 5, unit: "gm", rate: 110, type: "lunch" },
+            { name: "दुग्ध (दूध)", qty: 0, unit: "gm", rate: 0, type: "nasta" },
+            { name: "अंडा", qty: 1, unit: "नग", rate: 6, type: "lunch" }
+        ],
+        "Saturday": [
+            { name: "चावल", qty: 60, unit: "gm", rate: 26, type: "lunch" },
+            { name: "दाल", qty: 20, unit: "gm", rate: 69, type: "lunch" },
+            { name: "हरी सब्जी", qty: 25, unit: "gm", rate: 20, type: "lunch" },
+            { name: "तेल", qty: 5, unit: "gm", rate: 110, type: "lunch" },
+            { name: "फल", qty: 2, unit: "नग", rate: 1, type: "nasta" }
+        ]
+    };
+
+    function calculateDayExpense() {
+        const day = document.getElementById("selectDay").value;
+        const mealFilter = document.getElementById("selectMeal").value;
+        const children = parseFloat(document.getElementById("childNum").value) || 0;
+        let html = "", totalDayCost = 0, srNo = 1;
+
+        excelDailyData[day].forEach(item => {
+            if (mealFilter === "both" || mealFilter === item.type) {
+                const totalRaw = item.qty * children;
+                let qtyDisplay = "", itemCost = 0;
+                if (item.unit === "gm") {
+                    const totalKg = totalRaw / 1000;
+                    qtyDisplay = `${totalRaw} gm (${totalKg.toFixed(3)} Kg)`;
+                    itemCost = totalKg * item.rate;
+                } else {
+                    qtyDisplay = `${totalRaw} नग`;
+                    itemCost = totalRaw * item.rate;
+                }
+                totalDayCost += itemCost;
+                const typeName = item.type === "nasta" ? "नाश्ता" : "भोजन";
+                html += `<tr>
+                    <td>${srNo++}</td>
+                    <td class="left"><b>${item.name}</b></td>
+                    <td>${typeName}</td>
+                    <td>${item.qty} ${item.unit}</td>
+                    <td class="green-bold">${qtyDisplay}</td>
+                    <td>₹${item.rate}</td>
+                    <td><b>₹${itemCost.toFixed(2)}</b></td>
+                </tr>`;
+            }
+        });
+        document.getElementById("expenseTableBody").innerHTML = html;
+        document.getElementById("dayTotalAmount").innerText = "₹ " + totalDayCost.toFixed(2);
+    }
+
+    const thrRatesData = {
+        pregnant: [
+            { name: "चावल", dailyGm: 90, rate: 26 },
+            { name: "मूँगदाल", dailyGm: 40, rate: 80 },
+            { name: "मसाला मिक्स", dailyGm: 0.5, rate: 242 },
+            { name: "सोयाबीन", dailyGm: 15, rate: 90 },
+            { name: "नमक", dailyGm: 2.5, rate: 20 },
+            { name: "सोयाबीन तेल", dailyGm: 15, rate: 110 }
+        ],
+        normal: [
+            { name: "चावल", dailyGm: 75, rate: 26 },
+            { name: "मूँगदाल", dailyGm: 30, rate: 80 },
+            { name: "मसाला मिक्स", dailyGm: 0.5, rate: 242 },
+            { name: "सोयाबीन", dailyGm: 20, rate: 90 },
+            { name: "नमक", dailyGm: 2, rate: 20 },
+            { name: "सोयाबीन तेल", dailyGm: 10, rate: 110 }
+        ],
+        severe: [
+            { name: "चावल", dailyGm: 117.7, rate: 26 },
+            { name: "मूँगदाल", dailyGm: 53.5, rate: 80 },
+            { name: "मसाला मिक्स", dailyGm: 1, rate: 242 },
+            { name: "सोयाबीन", dailyGm: 20, rate: 90 },
+            { name: "नमक", dailyGm: 3, rate: 20 },
+            { name: "सोयाबीन तेल", dailyGm: 20, rate: 110 }
+        ]
+    };
+
+    function calculateTHR() {
+        const category = document.getElementById("thrCategory").value;
+        const count = parseFloat(document.getElementById("beneficiaryCount").value) || 0;
+        let html = "", grandTotal = 0;
+        thrRatesData[category].forEach(item => {
+            const totalKg = (item.dailyGm * count * 25) / 1000;
+            const amount = totalKg * item.rate;
+            grandTotal += amount;
+            html += `<tr>
+                <td class="left"><b>${item.name}</b></td>
+                <td class="green-bold">${totalKg.toFixed(3)} Kg</td>
+                <td><b>₹${amount.toFixed(2)}</b></td>
+            </tr>`;
+        });
+        document.getElementById("thrTableBody").innerHTML = html;
+        document.getElementById("thrGrandTotal").innerText = "₹ " + grandTotal.toFixed(2);
+    }
+    function numberToHindiWords(num) {
+        num = Math.round(num);
+        if (num === 0) return "शून्य";
+        const hindi0to99 = [
+            "शून्य", "एक", "दो", "तीन", "चार", "पाँच", "छह", "सात", "आठ", "नौ",
+            "दस", "ग्यारह", "बारह", "तेरह", "चौदह", "पंद्रह", "सोलह", "सत्रह", "अठारह", "उन्नीस",
+            "बीस", "इक्कीस", "बाईस", "तेईस", "चौबीस", "पच्चीस", "छब्बीस", "सत्ताईस", "अट्ठाईस", "उनतीस",
+            "तीस", "इकतीस", "बत्तीस", "तैंतीस", "चौंतीस", "पैंतीस", "छत्तीस", "सैंतीस", "अड़तीस", "उनतालीस",
+            "चालीस", "इकतालीस", "बयालीस", "तैंतालीस", "चवालीस", "पैंतालीस", "छियालीस", "सैंतालीस", "अड़तालीस", "उनचास",
+            "पचास", "इक्यावन", "बावन", "तिरेपन", "चौवन", "पचपन", "छप्पन", "सत्तावन", "अट्ठावन", "उनसठ",
+            "साठ", "इकसठ", "बासठ", "तिरेसठ", "चौंसठ", "पैंसठ", "छियासठ", "सड़सठ", "अड़सठ", "उनहत्तर",
+            "सत्तर", "इकहत्तर", "बहत्तर", "तिहत्तर", "चौहत्तर", "पचहत्तर", "छिहत्तर", "सतहत्तर", "अठहत्तर", "उनासी",
+            "अस्सी", "इक्यासी", "बयासी", "तिरासी", "चौरासी", "पचासी", "छियासी", "सत्तासी", "अट्ठासी", "नवासी",
+            "नब्बे", "इक्यानवे", "बानवे", "तिरानवे", "चौरानवे", "पचानवे", "छियानवे", "सत्तानवे", "अट्ठानवे", "निन्यानवे"
+        ];
+        let words = "";
+        if (Math.floor(num / 100000) > 0) {
+            words += hindi0to99[Math.floor(num / 100000)] + " लाख ";
+            num %= 100000;
+        }
+        if (Math.floor(num / 1000) > 0) {
+            words += hindi0to99[Math.floor(num / 1000)] + " हजार ";
+            num %= 1000;
+        }
+        if (Math.floor(num / 100) > 0) {
+            words += hindi0to99[Math.floor(num / 100)] + " सौ ";
+            num %= 100;
+        }
+        if (num > 0) {
+            words += hindi0to99[num];
+        }
+        return words.trim();
+    }
+
+    function calculateVoucher() {
+        const sp = parseFloat(document.getElementById('in_sp').value) || 0;
+        const pw = parseFloat(document.getElementById('in_pw').value) || 0;
+        const norm = parseFloat(document.getElementById('in_norm').value) || 0;
+        const sam = parseFloat(document.getElementById('in_sam').value) || 0;
+        const trans = parseFloat(document.getElementById('in_trans').value) || 0;
+        const gasAmt = parseFloat(document.getElementById('in_gas').value) || 0;
+        const eggRate = parseFloat(document.getElementById('in_egg_rate').value) || 0;
+
+        document.getElementById('disp_total_ben').innerText = sp + pw + norm + sam;
+        document.getElementById('disp_sp').innerText = sp;
+        document.getElementById('disp_pw').innerText = pw;
+        document.getElementById('disp_norm').innerText = norm;
+        document.getElementById('disp_sam').innerText = sam;
+
+        const thrRice = (pw * 0.090 * 25) + (norm * 0.075 * 25) + (sam * 0.1177 * 25);
+        const thrDal = (pw * 0.040 * 25) + (norm * 0.030 * 25) + (sam * 0.0535 * 25);
+        const thrSoya = (pw * 0.015 * 25) + (norm * 0.020 * 25) + (sam * 0.020 * 25);
+        const thrOil = (pw * 0.015 * 25) + (norm * 0.010 * 25) + (sam * 0.020 * 25);
+        const thrMasala = (pw * 0.0005 * 25) + (norm * 0.0005 * 25) + (sam * 0.001 * 25);
+        const thrSalt = (pw * 0.0025 * 25) + (norm * 0.002 * 25) + (sam * 0.003 * 25);
+
+        const items = [
+            { sr: 1, name: "चावल", sp: (sp*1.56).toFixed(1), thr: thrRice.toFixed(2), tot: (sp*1.56+thrRice).toFixed(2), rate: 26, amt: (sp*1.56+thrRice)*0, dec: 3 },
+            { sr: 2, name: "मूंगदाल", sp: "", thr: thrDal.toFixed(2), tot: thrDal.toFixed(2), rate: 80, amt: thrDal*80, dec: 2 },
+            { sr: 3, name: "सोयाबड़ी", sp: (sp*0.08).toFixed(1), thr: thrSoya.toFixed(2), tot: (sp*0.08+thrSoya).toFixed(2), rate: 90, amt: (sp*0.08+thrSoya)*90, dec: 2 },
+            { sr: 4, name: "सोयाबिन तेल", sp: "", thr: thrOil.toFixed(2), tot: thrOil.toFixed(2), rate: 110, amt: thrOil*110, dec: 2 },
+            { sr: 5, name: "मिक्स मसाला", sp: "", thr: thrMasala.toFixed(2), tot: thrMasala.toFixed(2), rate: 242, amt: thrMasala*242, dec: 2 },
+            { sr: 6, name: "चना", sp: (sp*0.36).toFixed(1), thr: "", tot: (sp*0.36).toFixed(2), rate: 70, amt: (sp*0.36)*70, dec: 2 },
+            { sr: 7, name: "मूँगफली", sp: (sp*0.12).toFixed(1), thr: "", tot: (sp*0.12).toFixed(2), rate: 100, amt: (sp*0.12)*100, dec: 2 },
+            { sr: 8, name: "सारसो तेल", sp: (sp*0.08).toFixed(1), thr: "", tot: (sp*0.08).toFixed(2), rate: 110, amt: (sp*0.08)*110, dec: 2 },
+            { sr: 9, name: "सब्जी", sp: (sp*0.20).toFixed(0), thr: "", tot: (sp*0.20).toFixed(2), rate: 20, amt: (sp*0.20)*20, dec: 2 },
+            { sr: 10, name: "आलु", sp: (sp*0.24).toFixed(1), thr: "", tot: (sp*0.24).toFixed(2), rate: 7, amt: (sp*0.24)*7, dec: 2 },
+            { sr: 11, name: "प्याज+टमाटर", sp: (sp*0.10).toFixed(0), thr: "", tot: (sp*0.10).toFixed(2), rate: 20, amt: (sp*0.10)*20, dec: 2 },
+            { sr: 12, name: "गुड़", sp: (sp*0.20).toFixed(0), thr: "", tot: (sp*0.20).toFixed(2), rate: 45, amt: (sp*0.20)*45, dec: 2 },
+            { sr: 13, name: "मसूर दाल", sp: (sp*0.18).toFixed(1), thr: "", tot: (sp*0.18).toFixed(2), rate: 69, amt: (sp*0.18)*69, dec: 2 },
+            { sr: 14, name: "कद्दू", sp: (sp*0.40).toFixed(0), thr: "", tot: (sp*0.40).toFixed(2), rate: 20, amt: (sp*0.40)*20, dec: 2 },
+            { sr: 15, name: "नमक", sp: sp>0?"2":"0", thr: thrSalt.toFixed(2), tot: ((sp>0?2:0)+thrSalt).toFixed(2), rate: 20, amt: ((sp>0?2:0)+thrSalt)*20, dec: 2 },
+            { sr: 16, name: "मसाला", sp: "10 रु/दिन", thr: "", tot: "0.00", rate: "", amt: sp>0?160:0, dec: 0, yellow: true },
+            { sr: 17, name: "पपीता केला", sp: (sp*16).toFixed(0), thr: "", tot: (sp*16).toFixed(2), rate: 1, amt: (sp*16)*1, dec: 0 },
+            { sr: 18, name: "पूड़ी/मैगी", sp: (sp*4.99).toFixed(1), thr: "", tot: (sp*4.99).toFixed(2), rate: "", amt: sp*4.99, dec: 2 },
+            { sr: 19, name: "परिवहन", sp: "", thr: "", tot: "", rate: "", amt: trans, dec: 2 },
+            { sr: 20, name: "ईंधन", sp: "1 GAS", thr: "", tot: gasAmt>0?"1":"0", rate: 1040, amt: gasAmt, dec: 0, yellow: true },
+            { sr: 22, name: "अंडा", sp: (sp*8).toFixed(0), thr: "", tot: (sp*8).toFixed(0), rate: 6.75, amt: (sp*8)*eggRate, dec: 0, yellow: true }
+        ];
+
+        let tbodyHTML = "", grandTotal = 0;
+        items.forEach(item => {
+            grandTotal += item.amt;
+            const yClass = item.yellow ? 'yellow-cell' : '';
+            tbodyHTML += `<tr>
+                <td>${item.sr}</td>
+                <td class="left">${item.name}</td>
+                <td>${item.sp}</td>
+                <td>${item.thr}</td>
+                <td>${item.tot}</td>
+                <td>${item.rate}</td>
+                <td class="${yClass}">${item.amt.toFixed(item.dec)}</td>
+                <td></td>
+            </tr>`;
+        });
+
+        document.getElementById('voucher_tbody').innerHTML = tbodyHTML;
+        document.getElementById('grand_total_amt').innerText = grandTotal.toFixed(2);
+        const words = numberToHindiWords(grandTotal);
+        document.getElementById('amount_in_words').innerText = `मो० कुल राशि ${words} रुपया मात्र |`;
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+        calculateDayExpense();
+        calculateTHR();
+        calculateVoucher();
+    });
+</script>
+<footer class="pro-footer no-print">
+    <div class="footer-grid">
+        <div class="footer-col">
+            <h4>🏛️ कार्यालय संपर्क</h4>
+            <p>बाल विकास परियोजना कार्यालय, धनरूआ</p>
+            <p>पता: प्रखंड कार्यालय परिसर, धनरूआ, पटना (बिहार)</p>
+            <p>📞 संपर्क: 7870590106</p>
+            <p>✉️ ईमेल: icdsdhanrua@gmail.com</p>
+        </div>
+        <div class="footer-col">
+            <h4>🔗 त्वरित सरकारी पोर्टल</h4>
+            <a href="https://poshantracker.in" target="_blank">• Poshan Tracker</a>
+            <a href="https://wcd.gov.in" target="_blank">• PMMVY पोर्टल</a>
+            <a href="https://bihar.gov.in" target="_blank">• मुख्यमंत्री कन्या उत्थान (MKUY)</a>
+            <a href="index.html">• मुख्य होम पेज (ICDS Dhanarua)</a>
+        </div>
+        <div class="footer-col">
+            <h4>👥 परियोजना नेतृत्व</h4>
+            <p>• <b>Zeenat Kausar</b> (CDPO Dhanarua)</p>
+            <p>• <b>Er. Viraj Kumar</b> (Executive Assistant)</p>
+            <p>• महिला पर्यवेक्षिका एवं प्रखंड समन्वयक टीम</p>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <div class="visitor-pill">👁️ साइट विज़िटर संख्या: <span id="visitorCounter">1524</span></div>
+        <p>Design & Developed © By <b>Er. Viraj Kumar</b> | Powered by <b>RUDRA TECH PVT LTD</b></p>
+    </div>
+</footer>
+
+<script>
+    // लाइव विज़िटर काउंटर अपडेट
+    (function() {
+        let base = 1523;
+        let count = localStorage.getItem("dhanarua_visit_count");
+        count = count ? parseInt(count) + 1 : 1;
+        localStorage.setItem("dhanarua_visit_count", count);
+        const counterEl = document.getElementById("visitorCounter");
+        if (counterEl) counterEl.innerText = base + count;
+    })();
+</script>
+
+
+</body>
+</html>
