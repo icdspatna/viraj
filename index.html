@@ -280,27 +280,27 @@
     <!-- 3. मुख्य 3-कॉलम पेज लेआउट -->
     <div class="page-wrapper">
 
-        <!-- बायाँ भाग: ज़्यादा आकर्षक आइकन लिंक्स -->
+               <!-- बायाँ भाग: ज़्यादा आकर्षक आइकन लिंक्स -->
         <aside class="left-sidebar">
             <div class="side-heading">🌟 महत्वपूर्ण लिंक</div>
             
-            <a href="#awc-info" class="fancy-link">
+            <a href="javascript:void(0)" onclick="openCenterModal('model')" class="fancy-link">
                 <span class="link-icon">🏢</span>
                 <span>मोडेल आँगनबाड़ी केंद्र</span>
             </a>
-            <a href="#awc-info" class="fancy-link">
+            <a href="javascript:void(0)" onclick="openCenterModal('saksham')" class="fancy-link">
                 <span class="link-icon">⭐</span>
                 <span>सक्षम आँगनबाड़ी केंद्र</span>
             </a>
-            <a href="#awc-info" class="fancy-link">
+            <a href="javascript:void(0)" onclick="openCenterModal('own_building')" class="fancy-link">
                 <span class="link-icon">🏛️</span>
                 <span>ICDS का अपना भवन</span>
             </a>
-            <a href="#awc-info" class="fancy-link">
+            <a href="javascript:void(0)" onclick="openCenterModal('school')" class="fancy-link">
                 <span class="link-icon">🏫</span>
                 <span>सरकारी विद्यालय संचालित</span>
             </a>
-            <a href="#awc-info" class="fancy-link">
+            <a href="javascript:void(0)" onclick="openCenterModal('rented')" class="fancy-link">
                 <span class="link-icon">🏠</span>
                 <span>किराए पर संचालित केंद्र</span>
             </a>
@@ -308,9 +308,9 @@
                 <span class="link-icon">📱</span>
                 <span>Poshan Tracker ↗</span>
             </a>
-            <a href="#bijli-info" class="fancy-link">
+            <a href="https://bihar.gov.in" target="_blank" class="fancy-link">
                 <span class="link-icon">⚡</span>
-                <span>सुविधा ऐप बिजली आवेदन</span>
+                <span>सुविधा ऐप बिजली आवेदन ↗</span>
             </a>
         </aside>
         <!-- मध्य भाग: मुख्य सामग्री (अनचाहे टूटे कोड हटाकर साफ़ किया गया) -->
@@ -492,7 +492,121 @@
                 row.style.display = text.includes(input) ? "" : "none";
             });
         }
+        const centerLists = {
+    model: {
+        title: "🏢 मोडेल आँगनबाड़ी केंद्रों की सूची",
+        data: [
+            { code: "101", name: "धनरूआ पूर्वी", panchayat: "धनरूआ" },
+            { code: "105", name: "वीर", panchayat: "वीर" }
+        ]
+    },
+    saksham: {
+        title: "⭐ सक्षम आँगनबाड़ी केंद्रों की सूची",
+        data: [
+            { code: "201", name: "सईदा", panchayat: "सईदा" },
+            { code: "204", name: "पभेड़ी", panchayat: "पभेड़ी" }
+        ]
+    },
+    own_building: {
+        title: "🏛️ ICDS के अपने भवन में संचालित केंद्र",
+        data: [
+            { code: "110", name: "नदवां", panchayat: "नदवां" },
+            { code: "115", name: "सोनमई", panchayat: "सोनमई" }
+        ]
+    },
+    school: {
+        title: "🏫 सरकारी विद्यालय में संचालित केंद्र",
+        data: [
+            { code: "120", name: "कोसूत", panchayat: "कोसूत" },
+            { code: "125", name: "बरनी", panchayat: "बरनी" }
+        ]
+    },
+    rented: {
+        title: "🏠 किराए के भवन में संचालित केंद्र",
+        data: [
+            { code: "130", name: "चकरमल", panchayat: "चकरमल" },
+            { code: "135", name: "देवदहा", panchayat: "देवदहा" }
+        ]
+    }
+};
+
+function openCenterModal(type) {
+    const category = centerLists[type];
+    if (!category) return;
+
+    document.getElementById("modalTitle").innerText = category.title;
+    document.getElementById("centerSearchInput").value = "";
+    document.getElementById("totalCentersCount").innerText = "कुल केंद्र: " + category.data.length;
+
+    let tableHTML = `<table id="centerTable" style="width:100%; border-collapse:collapse; text-align:left; font-size:14px;">
+        <thead>
+            <tr style="background:#f1f5f9;">
+                <th style="padding:8px; border:1px solid #ddd;">क्र.</th>
+                <th style="padding:8px; border:1px solid #ddd;">कोड</th>
+                <th style="padding:8px; border:1px solid #ddd;">केंद्र का नाम</th>
+                <th style="padding:8px; border:1px solid #ddd;">पंचायत</th>
+            </tr>
+        </thead>
+        <tbody>`;
+
+    category.data.forEach((item, index) => {
+        tableHTML += `<tr>
+            <td style="padding:8px; border:1px solid #ddd;">${index + 1}</td>
+            <td style="padding:8px; border:1px solid #ddd;"><b>${item.code}</b></td>
+            <td style="padding:8px; border:1px solid #ddd;">${item.name}</td>
+            <td style="padding:8px; border:1px solid #ddd;">${item.panchayat}</td>
+        </tr>`;
+    });
+
+    tableHTML += `</tbody></table>`;
+    document.getElementById("modalBody").innerHTML = tableHTML;
+    document.getElementById("centerModal").style.display = "block";
+}
+
+function closeCenterModal() {
+    document.getElementById("centerModal").style.display = "none";
+}
+
+// सर्च बॉक्स से केंद्र खोजने का फंक्शन
+function filterCenters() {
+    const filter = document.getElementById("centerSearchInput").value.toLowerCase();
+    const rows = document.querySelectorAll("#centerTable tbody tr");
+    let visibleCount = 0;
+
+    rows.forEach(row => {
+        const text = row.innerText.toLowerCase();
+        if (text.includes(filter)) {
+            row.style.display = "";
+            visibleCount++;
+        } else {
+            row.style.display = "none";
+        }
+    });
+    document.getElementById("totalCentersCount").innerText = "कुल केंद्र: " + visibleCount;
+}
+
     </script>
+<!-- केंद्रों की सूची दिखाने के लिए पॉपअप विंडो -->
+<div id="centerModal" style="display:none; position:fixed; z-index:9999; left:0; top:0; width:100%; height:100%; background-color:rgba(0,0,0,0.6);">
+    <div style="background:#fff; margin:6% auto; padding:20px; border-radius:10px; width:92%; max-width:550px; box-shadow:0 5px 15px rgba(0,0,0,0.3); font-family:sans-serif;">
+        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #0056b3; padding-bottom:10px; margin-bottom:12px;">
+            <h3 id="modalTitle" style="margin:0; color:#0056b3; font-size:18px;">केंद्र सूची</h3>
+            <span onclick="closeCenterModal()" style="cursor:pointer; font-size:26px; font-weight:bold; color:#d9534f;">&times;</span>
+        </div>
+        
+        <!-- सर्च बॉक्स -->
+        <input type="text" id="centerSearchInput" onkeyup="filterCenters()" placeholder="🔍 केंद्र कोड, नाम या पंचायत खोजें..." style="width:100%; padding:8px; margin-bottom:12px; border:1px solid #ccc; border-radius:5px; box-sizing:border-box;">
+
+        <div id="modalBody" style="max-height:320px; overflow-y:auto;">
+            <!-- यहाँ केंद्रों की तालिका लोड होगी -->
+        </div>
+        
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:15px;">
+            <span id="totalCentersCount" style="font-weight:bold; color:#333;">कुल केंद्र: 0</span>
+            <button onclick="closeCenterModal()" style="background:#0056b3; color:#fff; border:none; padding:8px 18px; border-radius:5px; cursor:pointer; font-weight:bold;">बंद करें</button>
+        </div>
+    </div>
+</div>
 
     <!-- यदि आपका पुराना Finance या Firebase स्क्रिप्ट है, तो ठीक यहाँ नीचे जोड़ें -->
 
