@@ -626,72 +626,97 @@
     }
 
     function calculateVoucher() {
-        const sp = parseFloat(document.getElementById('in_sp').value) || 0;
-        const pw = parseFloat(document.getElementById('in_pw').value) || 0;
-        const norm = parseFloat(document.getElementById('in_norm').value) || 0;
-        const sam = parseFloat(document.getElementById('in_sam').value) || 0;
-        const trans = parseFloat(document.getElementById('in_trans').value) || 0;
-        const gasAmt = parseFloat(document.getElementById('in_gas').value) || 0;
-        const eggRate = parseFloat(document.getElementById('in_egg_rate').value) || 0;
+    const sp = parseFloat(document.getElementById('in_sp').value) || 0;
+    const pw = parseFloat(document.getElementById('in_pw').value) || 0;
+    const norm = parseFloat(document.getElementById('in_norm').value) || 0;
+    const sam = parseFloat(document.getElementById('in_sam').value) || 0;
+    const trans = parseFloat(document.getElementById('in_trans').value) || 0;
+    const gasAmt = parseFloat(document.getElementById('in_gas').value) || 0;
+    const eggRate = parseFloat(document.getElementById('in_egg_rate').value) || 0;
 
-        document.getElementById('disp_total_ben').innerText = sp + pw + norm + sam;
-        document.getElementById('disp_sp').innerText = sp;
-        document.getElementById('disp_pw').innerText = pw;
-        document.getElementById('disp_norm').innerText = norm;
-        document.getElementById('disp_sam').innerText = sam;
+    document.getElementById('disp_total_ben').innerText = sp + pw + norm + sam;
+    document.getElementById('disp_sp').innerText = sp;
+    document.getElementById('disp_pw').innerText = pw;
+    document.getElementById('disp_norm').innerText = norm;
+    document.getElementById('disp_sam').innerText = sam;
 
-        const thrRice = (pw * 0.090 * 25) + (norm * 0.075 * 25) + (sam * 0.1177 * 25);
-        const thrDal = (pw * 0.040 * 25) + (norm * 0.030 * 25) + (sam * 0.0535 * 25);
-        const thrSoya = (pw * 0.015 * 25) + (norm * 0.020 * 25) + (sam * 0.020 * 25);
-        const thrOil = (pw * 0.015 * 25) + (norm * 0.010 * 25) + (sam * 0.020 * 25);
-        const thrMasala = (pw * 0.0005 * 25) + (norm * 0.0005 * 25) + (sam * 0.001 * 25);
-        const thrSalt = (pw * 0.0025 * 25) + (norm * 0.002 * 25) + (sam * 0.003 * 25);
+    // THR मात्रा की गणना
+    const thrRice = (pw * 0.090 * 25) + (norm * 0.075 * 25) + (sam * 0.1177 * 25);
+    const thrDal = (pw * 0.040 * 25) + (norm * 0.030 * 25) + (sam * 0.0535 * 25);
+    const thrSoya = (pw * 0.015 * 25) + (norm * 0.020 * 25) + (sam * 0.020 * 25);
+    const thrOil = (pw * 0.015 * 25) + (norm * 0.010 * 25) + (sam * 0.020 * 25);
+    const thrMasala = (pw * 0.0005 * 25) + (norm * 0.0005 * 25) + (sam * 0.001 * 25);
+    const thrSalt = (pw * 0.0025 * 25) + (norm * 0.002 * 25) + (sam * 0.003 * 25);
 
-        const items = [
-            { sr: 1, name: "चावल", sp: (sp*1.56).toFixed(1), thr: thrRice.toFixed(2), tot: (sp*1.56+thrRice).toFixed(2), rate: 26, amt: (sp*1.56+thrRice)*26, dec: 3 },
-            { sr: 2, name: "मूंगदाल", sp: "", thr: thrDal.toFixed(2), tot: thrDal.toFixed(2), rate: 80, amt: thrDal*80, dec: 2 },
-            { sr: 3, name: "सोयाबड़ी", sp: (sp*0.08).toFixed(1), thr: thrSoya.toFixed(2), tot: (sp*0.08+thrSoya).toFixed(2), rate: 90, amt: (sp*0.08+thrSoya)*90, dec: 2 },
-            { sr: 4, name: "सोयाबिन तेल", sp: "", thr: thrOil.toFixed(2), tot: thrOil.toFixed(2), rate: 110, amt: thrOil*110, dec: 2 },
-            { sr: 5, name: "मिक्स मसाला", sp: "", thr: thrMasala.toFixed(2), tot: thrMasala.toFixed(2), rate: 242, amt: thrMasala*242, dec: 2 },
-            { sr: 6, name: "चना", sp: (sp*0.36).toFixed(1), thr: "", tot: (sp*0.36).toFixed(2), rate: 70, amt: (sp*0.36)*70, dec: 2 },
-            { sr: 7, name: "मूँगफली", sp: (sp*0.12).toFixed(1), thr: "", tot: (sp*0.12).toFixed(2), rate: 100, amt: (sp*0.12)*100, dec: 2 },
-            { sr: 8, name: "सारसो तेल", sp: (sp*0.08).toFixed(1), thr: "", tot: (sp*0.08).toFixed(2), rate: 110, amt: (sp*0.08)*110, dec: 2 },
-            { sr: 9, name: "सब्जी", sp: (sp*0.20).toFixed(0), thr: "", tot: (sp*0.20).toFixed(2), rate: 20, amt: (sp*0.20)*20, dec: 2 },
-            { sr: 10, name: "आलु", sp: (sp*0.24).toFixed(1), thr: "", tot: (sp*0.24).toFixed(2), rate: 7, amt: (sp*0.24)*7, dec: 2 },
-            { sr: 11, name: "प्याज+टमाटर", sp: (sp*0.10).toFixed(0), thr: "", tot: (sp*0.10).toFixed(2), rate: 20, amt: (sp*0.10)*20, dec: 2 },
-            { sr: 12, name: "गुड़", sp: (sp*0.20).toFixed(0), thr: "", tot: (sp*0.20).toFixed(2), rate: 45, amt: (sp*0.20)*45, dec: 2 },
-            { sr: 13, name: "मसूर दाल", sp: (sp*0.18).toFixed(1), thr: "", tot: (sp*0.18).toFixed(2), rate: 69, amt: (sp*0.18)*69, dec: 2 },
-            { sr: 14, name: "कद्दू", sp: (sp*0.40).toFixed(0), thr: "", tot: (sp*0.40).toFixed(2), rate: 20, amt: (sp*0.40)*20, dec: 2 },
-            { sr: 15, name: "नमक", sp: sp>0?"2":"0", thr: thrSalt.toFixed(2), tot: ((sp>0?2:0)+thrSalt).toFixed(2), rate: 20, amt: ((sp>0?2:0)+thrSalt)*20, dec: 2 },
-            { sr: 16, name: "मसाला", sp: "10 रु/दिन", thr: "", tot: "0.00", rate: "", amt: sp>0?160:0, dec: 0, yellow: true },
-            { sr: 17, name: "पपीता केला", sp: (sp*16).toFixed(0), thr: "", tot: (sp*16).toFixed(2), rate: 1, amt: (sp*16)*1, dec: 0 },
-            { sr: 18, name: "पूड़ी/मैगी", sp: (sp*4.99).toFixed(1), thr: "", tot: (sp*4.99).toFixed(2), rate: "", amt: sp*4.99, dec: 2 },
-            { sr: 19, name: "परिवहन", sp: "", thr: "", tot: "", rate: "", amt: trans, dec: 2 },
-            { sr: 20, name: "ईंधन", sp: "1 GAS", thr: "", tot: gasAmt>0?"1":"0", rate: 1040, amt: gasAmt, dec: 0, yellow: true },
-            { sr: 22, name: "अंडा", sp: (sp*8).toFixed(0), thr: "", tot: (sp*8).toFixed(0), rate: 6.75, amt: (sp*8)*eggRate, dec: 0, yellow: true }
-        ];
+    // सटीक जोड़ और राउंडिंग के लिए हेल्पर फंक्शन
+    function buildItem(sr, name, spRaw, thrRaw, rate, dec, spDec) {
+        const spVal = spRaw !== null ? parseFloat(spRaw.toFixed(spDec)) : 0;
+        const thrVal = thrRaw !== null ? parseFloat(thrRaw.toFixed(2)) : 0;
+        const totVal = parseFloat((spVal + thrVal).toFixed(2));
+        const amtVal = parseFloat((totVal * rate).toFixed(dec));
 
-        let tbodyHTML = "", grandTotal = 0;
-        items.forEach(item => {
-            grandTotal += item.amt;
-            const yClass = item.yellow ? 'yellow-cell' : '';
-            tbodyHTML += `<tr>
-                <td>${item.sr}</td>
-                <td class="left">${item.name}</td>
-                <td>${item.sp}</td>
-                <td>${item.thr}</td>
-                <td>${item.tot}</td>
-                <td>${item.rate}</td>
-                <td class="${yClass}">${item.amt.toFixed(item.dec)}</td>
-                <td></td>
-            </tr>`;
-        });
-
-        document.getElementById('voucher_tbody').innerHTML = tbodyHTML;
-        document.getElementById('grand_total_amt').innerText = grandTotal.toFixed(2);
-        const words = numberToHindiWords(grandTotal);
-        document.getElementById('amount_in_words').innerText = `मो० कुल राशि ${words} रुपया मात्र |`;
+        return {
+            sr: sr,
+            name: name,
+            sp: spRaw !== null ? spVal.toFixed(spDec) : "",
+            thr: thrRaw !== null ? thrVal.toFixed(2) : "",
+            tot: totVal.toFixed(2),
+            rate: rate,
+            amt: amtVal,
+            dec: dec,
+            yellow: false
+        };
     }
+
+    // अंडे की गणना: केवल तभी लागू होगी जब अंडा दर बॉक्स में 0 से ज्यादा अंक डाला जाएगा
+    const eggQty = eggRate > 0 ? Math.round(sp * 8) : 0;
+    const eggAmt = parseFloat((eggQty * eggRate).toFixed(2));
+
+    const items = [
+        buildItem(1, "चावल", sp * 1.56, thrRice, 26, 2, 2),
+        buildItem(2, "मूंगदाल", null, thrDal, 80, 2, 2),
+        buildItem(3, "सोयाबड़ी", sp * 0.08, thrSoya, 90, 2, 2),
+        buildItem(4, "सोयाबिन तेल", null, thrOil, 110, 2, 2),
+        buildItem(5, "मिक्स मसाला", null, thrMasala, 242, 2, 2),
+        buildItem(6, "चना", sp * 0.36, null, 70, 2, 2),
+        buildItem(7, "मूँगफली", sp * 0.12, null, 100, 2, 2),
+        buildItem(8, "सारसो तेल", sp * 0.08, null, 110, 2, 2),
+        buildItem(9, "सब्जी", sp * 0.20, null, 20, 2, 2),
+        buildItem(10, "आलु", sp * 0.24, null, 7, 2, 2),
+        buildItem(11, "प्याज+टमाटर", sp * 0.10, null, 20, 2, 2),
+        buildItem(12, "गुड़", sp * 0.20, null, 45, 2, 2),
+        buildItem(13, "मसूर दाल", sp * 0.18, null, 69, 2, 2),
+        buildItem(14, "कद्दू", sp * 0.40, null, 20, 2, 2),
+        buildItem(15, "नमक", sp > 0 ? 2 : 0, thrSalt, 20, 2, 0),
+        { sr: 16, name: "मसाला", sp: "10 रु/दिन", thr: "", tot: "0.00", rate: "", amt: sp > 0 ? 160 : 0, dec: 2, yellow: true },
+        buildItem(17, "पपीता केला", sp * 16, null, 1, 2, 0),
+        buildItem(18, "पूड़ी/मैगी", sp * 4.99, null, 1, 2, 2),
+        { sr: 19, name: "परिवहन", sp: "", thr: "", tot: "", rate: "", amt: parseFloat(trans.toFixed(2)), dec: 2, yellow: false },
+        { sr: 20, name: "ईंधन", sp: "1 GAS", thr: "", tot: gasAmt > 0 ? "1" : "0", rate: gasAmt, amt: parseFloat(gasAmt.toFixed(2)), dec: 2, yellow: true },
+        { sr: 21, name: "अंडा", sp: eggQty, thr: "", tot: eggQty, rate: eggRate, amt: eggAmt, dec: 2, yellow: true }
+    ];
+
+    let tbodyHTML = "", grandTotal = 0;
+    items.forEach(item => {
+        grandTotal = parseFloat((grandTotal + item.amt).toFixed(2));
+        const yClass = item.yellow ? 'yellow-cell' : '';
+        tbodyHTML += `<tr>
+            <td>${item.sr}</td>
+            <td class="left">${item.name}</td>
+            <td>${item.sp}</td>
+            <td>${item.thr}</td>
+            <td>${item.tot}</td>
+            <td>${item.rate}</td>
+            <td class="${yClass}">${item.amt.toFixed(item.dec)}</td>
+            <td></td>
+        </tr>`;
+    });
+
+    document.getElementById('voucher_tbody').innerHTML = tbodyHTML;
+    document.getElementById('grand_total_amt').innerText = grandTotal.toFixed(2);
+    const words = numberToHindiWords(Math.round(grandTotal));
+    document.getElementById('amount_in_words').innerText = `मो० कुल राशि ${words} रुपया मात्र |`;
+}
 
     window.addEventListener("DOMContentLoaded", () => {
         calculateDayExpense();
